@@ -1,32 +1,39 @@
 # Core library usage
 
-Run `pnpm build:lib` to generate ESM and declaration files for the three library packages. Add the packages as workspace dependencies in a consumer in this repository. For example, declare `"@openshield/core": "workspace:*"` in your package manifest. The libraries are currently distributed through this source repository.
+Run `pnpm build:lib` to generate ESM and declaration files. Within the source workspace, add `"@openshield/core": "workspace:*"` to the consumer manifest. The libraries are currently distributed through this source repository.
 
 ```ts
 import { analyzeEmail, analyzeMessage, analyzeUrl } from '@openshield/core';
+import { findings } from '@openshield/rules';
 
-const result = analyzeUrl('http://example.test@review.invalid/verify-account');
-
-if (result.status === 'assessed') {
-  console.log(result.risk); // high
-  console.log(result.url?.hostname); // review.invalid
-  console.log(result.findings.map(({ id }) => id));
-} else {
-  console.log(result.error);
+const link = analyzeUrl('hxxps://notice[.]example[.]test/');
+if (link.status === 'assessed') {
+  const explanations = link.findings.map(({ id, severity, evidence }) => ({
+    title: findings[id].title.en,
+    explanation: findings[id].explanation.en,
+    severity,
+    evidence,
+  }));
+  // Render the outcome and explanations as text in your application.
 }
 
-analyzeMessage('Final warning: Your account will be suspended.');
-analyzeEmail('From: a@example.test\nReply-To: b@example.invalid\n\nSee the note.');
+const message = analyzeMessage('Please provide your national ID number.');
+const email = analyzeEmail(
+  'From: office@example.test\nReply-To: service@review.invalid\nSubject: Notice\n\nSee the note.',
+);
 ```
 
 Each function takes a string and returns an `Assessment` discriminated by `status`.
 
-| Status              | Fields                                                                                 |
-| ------------------- | -------------------------------------------------------------------------------------- |
-| `invalid`           | Input kind and one error ID                                                            |
-| `assessed`          | Kind, risk, score, findings, action IDs, embedded-link count and limit flag            |
-| `assessed` for URLs | Also includes parsed hostname, hostname kind, protocol, and whether HTTPS was inferred |
+| Status                | Fields                                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `invalid`             | `kind` and `error`                                                                                                            |
+| `assessed`            | `kind`, `outcome`, legacy `risk` and `score`, ordered `findings`, deduplicated action IDs, embedded-link count and limit flag |
+| `assessed` for URLs   | `url` contains the parsed hostname, hostname kind, protocol, and whether HTTPS was inferred                                   |
+| `assessed` for emails | `emailCoverage` identifies the sections available for review                                                                  |
 
-For bilingual UI copy, depend on `@openshield/rules` and look up each finding by ID in `findings`. Its `title` and `explanation` properties have `en` and `et` keys. The `actions` map uses the same language keys. Render selected fields as text. URL results expose a parsed hostname that may itself contain sensitive information, so handle results as private.
+Callers can continue reading `risk` and `score`. New callers should use `outcome` to distinguish no indicators, indications, multiple indicators, and insufficient information. Use the invalid-input error to explain what to correct. A single finding includes `id`, `points`, action IDs, `category`, `severity`, and the evidence source labels. Render localized rule titles and explanations from `@openshield/rules` and look up its localized `actions` by ID.
 
-Input limits in UTF-16 code units are 4,096 for URLs, 20,000 for messages, and 30,000 for email. Text scans inspect up to 12 distinct parseable embedded HTTP(S) or `www.` links. Callers retain control of the original strings. The engine does not make requests or keep input after its call returns.
+The input bounds are 4,096 UTF-16 code units for URLs, 20,000 for messages, and 30,000 for email. Text scans examine up to 12 distinct parseable links. Parsed hostnames can contain sensitive information. Keep user inputs and results in memory and render them as text. Core never keeps submitted material after it returns, sends requests, or executes pasted content.
+
+Separate, optional provider data contracts are documented in [Threat-intelligence design](threat-intelligence.md).

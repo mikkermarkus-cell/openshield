@@ -1,0 +1,188 @@
+[
+  {
+    "id": "u01",
+    "kind": "url",
+    "label": "negative",
+    "input": "https://library.example.test/events"
+  },
+  {
+    "id": "u02",
+    "kind": "url",
+    "label": "negative",
+    "input": "https://xn--bcher-kva.example.test/books"
+  },
+  {
+    "id": "u03",
+    "kind": "url",
+    "label": "negative",
+    "input": "https://example.test:8443/calendar"
+  },
+  {
+    "id": "u04",
+    "kind": "url",
+    "label": "negative",
+    "input": "https://lab.a.b.c.example.test/notes"
+  },
+  {
+    "id": "u05",
+    "kind": "url",
+    "label": "positive",
+    "input": "hxxps://notice[.]example[.]test/portal"
+  },
+  {
+    "id": "u06",
+    "kind": "url",
+    "label": "positive",
+    "input": "https://member.example.test@notice.invalid/verify-account"
+  },
+  {
+    "id": "u07",
+    "kind": "url",
+    "label": "positive",
+    "input": "http://192.0.2.31/download/setup.exe"
+  },
+  {
+    "id": "u08",
+    "kind": "url",
+    "label": "positive",
+    "input": "https://pay。example.test/?next=https://elsewhere.invalid/"
+  },
+  {
+    "id": "u09",
+    "kind": "url",
+    "label": "ambiguous",
+    "input": "http://archive.example.test/"
+  },
+  {
+    "id": "u10",
+    "kind": "url",
+    "label": "incomplete",
+    "input": "https:///example.test"
+  },
+  {
+    "id": "m01",
+    "kind": "message",
+    "label": "negative",
+    "input": "Our choir rehearsal is on Thursday at 19:00."
+  },
+  {
+    "id": "m02",
+    "kind": "message",
+    "label": "negative",
+    "input": "Ära sisesta oma parooli tundmatule lehele."
+  },
+  {
+    "id": "m03",
+    "kind": "message",
+    "label": "negative",
+    "input": "An order confirmation will arrive by email. You can ignore this message."
+  },
+  {
+    "id": "m04",
+    "kind": "message",
+    "label": "negative",
+    "input": "Tasuta loeng algab kell kuus. Võta märkmik kaasa."
+  },
+  {
+    "id": "m05",
+    "kind": "message",
+    "label": "positive",
+    "input": "Final notice. Reply with your security code."
+  },
+  {
+    "id": "m06",
+    "kind": "message",
+    "label": "positive",
+    "input": "Oleme pakiteenus. Pakk jäi ootele. Tasu pakitasu."
+  },
+  {
+    "id": "m07",
+    "kind": "message",
+    "label": "positive",
+    "input": "The office account needs checking. Please provide your national ID number."
+  },
+  {
+    "id": "m08",
+    "kind": "message",
+    "label": "positive",
+    "input": "Kandideerimine kinnitatud. Saada oma isikukood."
+  },
+  {
+    "id": "m09",
+    "kind": "message",
+    "label": "positive",
+    "input": "Use [https://tickets.example.test](https://new-site.invalid/reservations)."
+  },
+  {
+    "id": "m10",
+    "kind": "message",
+    "label": "ambiguous",
+    "input": "Pay immediately."
+  },
+  {
+    "id": "m11",
+    "kind": "message",
+    "label": "incomplete",
+    "input": "…"
+  },
+  {
+    "id": "e01",
+    "kind": "email",
+    "label": "negative",
+    "input": "From: schedule@example.test\nSubject: Choir rehearsal\n\nWe moved to Hall B."
+  },
+  {
+    "id": "e02",
+    "kind": "email",
+    "label": "negative",
+    "input": "From: choir@example.test\nReply-To: organizer@example.test\nSubject: Kooriproov\n\nKohtume kolmapäeval."
+  },
+  {
+    "id": "e03",
+    "kind": "email",
+    "label": "negative",
+    "input": "Subject: Community bulletin\n\n<a href=\"https://garden.example.test/\">Garden club</a>"
+  },
+  {
+    "id": "e04",
+    "kind": "email",
+    "label": "negative",
+    "input": "Subject: Security reminder\n\nWe will never ask you to disclose your payment-card details by email."
+  },
+  {
+    "id": "e05",
+    "kind": "email",
+    "label": "positive",
+    "input": "From: venue@example.test\nReply-To: service@separate.invalid\nSubject: Updated bank details\n\nUse this different account for the deposit."
+  },
+  {
+    "id": "e06",
+    "kind": "email",
+    "label": "positive",
+    "input": "Subject: Teade liikmele\n\n<a href=\"https://redirect.invalid/notice\">https://club.example.test</a>"
+  },
+  {
+    "id": "e07",
+    "kind": "email",
+    "label": "positive",
+    "input": "Subject: Storage account\n\nFinal warning: Your account will be locked. Send your verification code."
+  },
+  {
+    "id": "e08",
+    "kind": "email",
+    "label": "positive",
+    "input": "Subject: Klienditoe teade\n\nOled võitnud. Võta auhind välja."
+  },
+  {
+    "id": "e09",
+    "kind": "email",
+    "label": "ambiguous",
+    "input": "From: shifts@example.test\nReply-To: roster@vendor.invalid\n\nHere are the duty times."
+  },
+  {
+    "id": "e10",
+    "kind": "email",
+    "label": "incomplete",
+    "input": "From: office@example.test\nDate: Fri, 04 Dec 2026 10:00:00 +0000"
+  }
+]

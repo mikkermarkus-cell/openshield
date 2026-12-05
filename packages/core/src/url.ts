@@ -1,7 +1,7 @@
 import { shortenerHosts, urlPatterns } from '@openshield/rules';
 import type { FindingId, InputError, UrlDetails } from '@openshield/shared';
 
-type InspectedUrl =
+export type InspectedUrl =
   { error: InputError } | { details: UrlDetails; findings: FindingId[]; key: string };
 
 const schemePattern = /^([a-z][a-z\d+.-]*):/i;
@@ -19,7 +19,29 @@ function decoded(value: string): string {
   }
 }
 
-export function inspectUrl(input: string): InspectedUrl {
+function normalizeDefanged(input: string): string {
+  const withScheme = input.replace(
+    /^(hxxps?|https?)(:\x2f\x2f|\[:\]\x2f\x2f)/i,
+    (prefix, scheme: string, separator: string) => {
+      if (scheme.toLowerCase().startsWith('hxxp') || separator.startsWith('[')) {
+        return scheme.toLowerCase().replace(/^hxxp/, 'http') + '://';
+      }
+      return prefix;
+    },
+  );
+  const start = /^https?:\/\//i.exec(withScheme)?.[0].length ?? 0;
+  const authority = withScheme.slice(start).split(/[/?#]/, 1)[0] ?? '';
+  const hostStart = start + authority.lastIndexOf('@') + 1;
+  const end = start + authority.length;
+  return (
+    withScheme.slice(0, hostStart) +
+    withScheme.slice(hostStart, end).replaceAll('[.]', '.') +
+    withScheme.slice(end)
+  );
+}
+
+export function inspectUrl(original: string): InspectedUrl {
+  const input = normalizeDefanged(original);
   const scheme = schemePattern.exec(input)?.[1]?.toLowerCase();
   const bareHostPort = /^(?:localhost|[^:/?#]+\.[^:/?#]+):\d+(?=[/?#]|$)/i.test(input);
   const explicitScheme = Boolean(scheme && !bareHostPort);
@@ -67,7 +89,16 @@ export function inspectUrl(input: string): InspectedUrl {
 
   const ids: FindingId[] = [];
   const protocol = parsed.protocol === 'http:' ? 'http:' : 'https:';
-  const originalHost = decoded(rawHost.replace(/:\d*$/, '')).replace(/[。．｡]/gu, '.');
+  const sourceHost = rawHost.replace(/:\d*$/, '');
+  const decodedHost = decoded(sourceHost);
+  const originalHost = decodedHost.replace(/[。．｡]/gu, '.');
+  if (input !== original) ids.push('defanged-url');
+  if (
+    sourceHost !== decodedHost ||
+    decodedHost !== originalHost ||
+    decodedHost !== decodedHost.normalize('NFKC')
+  )
+    ids.push('hostname-formatting');
   const endTrimmedHost = originalHost.replace(/\.$/, '');
   if (authority.includes('@')) ids.push('credentials-in-url');
   if (protocol === 'http:') ids.push('plain-http');

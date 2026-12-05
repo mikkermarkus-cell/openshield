@@ -1,6 +1,12 @@
 export type Locale = 'en' | 'et';
 export type ScanKind = 'url' | 'message' | 'email';
 export type Risk = 'low' | 'caution' | 'high';
+export type Outcome = 'no-indicators' | 'indicators' | 'multiple-indicators' | 'insufficient';
+export type FindingCategory =
+  'address' | 'identity' | 'pressure' | 'information' | 'payment' | 'content';
+export type FindingSeverity = 'contextual' | 'moderate' | 'strong';
+export type EvidenceSource = 'url' | 'message' | 'subject' | 'body' | 'headers' | 'embedded-link';
+export type EmailCoverage = 'headers' | 'sender' | 'reply-to' | 'subject' | 'body';
 export type InputError = 'empty' | 'too-long' | 'invalid-url' | 'unsupported-scheme';
 
 export type FindingId =
@@ -16,8 +22,15 @@ export type FindingId =
   | 'redirect-parameter'
   | 'download-extension'
   | 'account-language'
+  | 'defanged-url'
+  | 'hostname-formatting'
+  | 'link-text-mismatch'
   | 'urgency'
   | 'credentials-request'
+  | 'personal-information'
+  | 'account-verification'
+  | 'delivery-verification'
+  | 'impersonation-payment'
   | 'unusual-payment'
   | 'prize'
   | 'secrecy'
@@ -39,6 +52,12 @@ export interface Finding {
   actions: readonly ActionId[];
 }
 
+export interface AssessedFinding extends Finding {
+  category: FindingCategory;
+  severity: FindingSeverity;
+  evidence: readonly EvidenceSource[];
+}
+
 export interface UrlDetails {
   hostname: string;
   protocol: 'http:' | 'https:';
@@ -52,13 +71,22 @@ export type Assessment =
       status: 'assessed';
       kind: ScanKind;
       risk: Risk;
+      outcome: Outcome;
       score: number;
-      findings: readonly Finding[];
+      findings: readonly AssessedFinding[];
       actions: readonly ActionId[];
       urlsChecked: number;
       urlLimitReached: boolean;
       url?: UrlDetails;
+      emailCoverage?: readonly EmailCoverage[];
     };
 
 export const limits = { url: 4096, message: 20000, email: 30000 } as const;
 export const maxEmbeddedUrls = 12;
+
+export { createThreatLookupRequest } from './threat-intelligence.js';
+export type {
+  ThreatIntelligenceProvider,
+  ThreatLookupRequest,
+  ThreatLookupResponse,
+} from './threat-intelligence.js';

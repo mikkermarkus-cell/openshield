@@ -102,6 +102,7 @@ export function App() {
       <a
         className="skip"
         href="#main"
+        tabIndex={0}
         onClick={(event) => {
           event.preventDefault();
           main.current?.focus();
@@ -178,7 +179,10 @@ export function App() {
               aria-label={t.menu}
               aria-expanded={menuOpen}
               aria-controls="primary-nav"
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={(event) => {
+                event.currentTarget.focus();
+                setMenuOpen(!menuOpen);
+              }}
             >
               {menuOpen ? (
                 <X size={20} aria-hidden="true" />

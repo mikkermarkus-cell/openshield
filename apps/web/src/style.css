@@ -752,12 +752,17 @@ main:focus,
   font-weight: 720;
   margin: 0 0 8px;
 }
-.result-details {
+.result-details > div {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 4px 12px;
+}
+.result-details {
   margin: 0 0 16px;
+}
+.result-details > div + div {
+  margin-top: 6px;
 }
 .result-details dt,
 .result-note {

@@ -1,8 +1,10 @@
 # Known limitations
 
-- The scanner measures covered indicators in supplied text. False positives and false negatives are expected. Legitimate sites use internationalized names, redirect parameters, separate reply domains, and urgent language.
-- The URL scanner accepts HTTP(S), valid IP addresses, multi-label hostnames, and localhost. It assumes HTTPS for bare host input. It does not check DNS, registration, public suffixes, TLS, redirects, ownership, or domain reputation.
-- Mixed-script matching covers Latin, Cyrillic, and Greek letters as supplied in Unicode host labels. An ASCII Punycode label triggers the general internationalized-domain warning. The app has no full homoglyph analysis or trusted brand list.
-- Text detection covers a limited set of English and Estonian patterns. Slang, paraphrases, obfuscation, context, and negation can affect results. Embedded links must begin with HTTP(S) or `www.` and fit the URL and count limits.
-- Email analysis reads a simple header block and body. It does not authenticate SMTP senders or parse MIME, DKIM, SPF, DMARC, attachments, images, or signed messages.
-- Production browser verification uses Chromium. Automated accessibility findings cover the rules exercised by axe, and keyboard checks cover the flows in the browser suite.
+- OpenShield finds covered patterns in supplied text. Legitimate sites use internationalized hostnames, redirect parameters, separate reply domains, and urgent language. Phrase and format coverage is limited.
+- URL analysis accepts HTTP(S), valid IP addresses, multi-label hostnames, and localhost. It assumes HTTPS for bare hostnames and handles common hxxp, hxxps, [:], and [.] forms. It performs no DNS, registration, public-suffix, TLS, redirect, ownership, or reputation checks.
+- Mixed-script matching covers Latin, Cyrillic, and Greek characters supplied in a Unicode label. ASCII Punycode triggers the broader internationalized-domain warning. Full confusable matching and a brand registry are outside current coverage.
+- The scanner checks up to 12 distinct parseable embedded links. It recognizes common HTTP(S), www., and defanged forms and compares literal hostnames in simple HTML links with quoted attributes and basic Markdown links. Nested markup, encoded HTML text, sophisticated Markdown, and linked images can require a different parser.
+- Email analysis recognizes a simple textual header block, subject, and body. It can compare unambiguous single From and Reply-To fields. Pasted headers can be forged. OpenShield cannot authenticate identities, process MIME, validate DKIM/SPF/DMARC, or inspect attachments.
+- Text heuristics cover a limited set of English and Estonian wording. Translations are complete for the app, while rule coverage varies by language, context, and phrase.
+- Browser tests cover the Playwright builds of Chromium, Firefox, and WebKit. Automated accessibility checks cover the tested flows and axe rules. Manual assistive-technology coverage remains future work.
+- The [synthetic benchmark](evaluation.md) measures these versions on a small labeled fixture set. Field performance remains unknown.

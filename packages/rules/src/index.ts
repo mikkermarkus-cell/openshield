@@ -1,18 +1,30 @@
-import type { ActionId, Finding, FindingId, Locale } from '@openshield/shared';
+import type {
+  ActionId,
+  Finding,
+  FindingCategory,
+  FindingId,
+  FindingSeverity,
+  Locale,
+} from '@openshield/shared';
 
 type Bilingual = Record<Locale, string>;
 type FindingDefinition = Omit<Finding, 'id'> & {
+  category: FindingCategory;
+  severity: FindingSeverity;
   title: Bilingual;
   explanation: Bilingual;
 };
 
 function rule(
+  category: FindingCategory,
   points: number,
   actions: readonly ActionId[],
   en: [string, string],
   et: [string, string],
 ): FindingDefinition {
   return {
+    category,
+    severity: points >= 4 ? 'strong' : points >= 2 ? 'moderate' : 'contextual',
     points,
     actions,
     title: { en: en[0], et: et[0] },
@@ -22,6 +34,7 @@ function rule(
 
 export const findings: Record<FindingId, FindingDefinition> = {
   'credentials-in-url': rule(
+    'identity',
     4,
     ['avoid-link'],
     [
@@ -34,6 +47,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'plain-http': rule(
+    'address',
     1,
     ['avoid-link'],
     [
@@ -43,6 +57,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ['Krüptimata HTTP', 'HTTP ei krüpti ühendust. Väldi tundlike andmete sisestamist.'],
   ),
   'ip-host': rule(
+    'address',
     2,
     ['avoid-link'],
     [
@@ -55,6 +70,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'obscured-ip': rule(
+    'address',
     4,
     ['avoid-link'],
     [
@@ -67,6 +83,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   idn: rule(
+    'address',
     1,
     ['verify-independently'],
     [
@@ -79,6 +96,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'mixed-script': rule(
+    'identity',
     3,
     ['verify-independently'],
     [
@@ -91,6 +109,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'hidden-characters': rule(
+    'content',
     3,
     ['verify-independently'],
     [
@@ -103,6 +122,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'deep-subdomains': rule(
+    'address',
     1,
     ['verify-independently'],
     [
@@ -115,6 +135,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   shortener: rule(
+    'address',
     2,
     ['avoid-link'],
     [
@@ -124,6 +145,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ['Lühilinkide teenus', 'Lühilink võib peita lõpliku sihtkoha. OpenShield ei ava seda.'],
   ),
   'redirect-parameter': rule(
+    'address',
     2,
     ['avoid-link'],
     [
@@ -136,6 +158,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'download-extension': rule(
+    'content',
     3,
     ['avoid-link'],
     [
@@ -148,6 +171,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'account-language': rule(
+    'identity',
     1,
     ['verify-independently'],
     [
@@ -160,6 +184,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   urgency: rule(
+    'pressure',
     1,
     ['verify-independently'],
     [
@@ -169,6 +194,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ['Surve kiiresti tegutseda', 'Lühike tähtaeg võib heidutada sind saatjat kontrollimast.'],
   ),
   'credentials-request': rule(
+    'information',
     4,
     ['protect-credentials'],
     [
@@ -181,18 +207,20 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'unusual-payment': rule(
+    'payment',
     3,
     ['confirm-payment'],
     [
       'Unusual payment request',
-      'The message pairs a payment instruction with gift cards, cryptocurrency, or a request to pay for a delivery.',
+      'The message pairs a payment instruction with gift cards, cryptocurrency, a delivery charge, or a fee to release a prize.',
     ],
     [
       'Ebatavaline maksenõue',
-      'Sõnum seostab maksejuhise kinkekaartide, krüptoraha või paki kohaletoimetamise eest tasumisega.',
+      'Sõnum seostab maksejuhise kinkekaartide, krüptoraha, pakitasu või auhinna kättesaamise tasuga.',
     ],
   ),
   prize: rule(
+    'payment',
     2,
     ['verify-independently'],
     [
@@ -205,6 +233,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   secrecy: rule(
+    'pressure',
     2,
     ['verify-independently'],
     [
@@ -217,6 +246,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'account-threat': rule(
+    'pressure',
     2,
     ['verify-independently'],
     [
@@ -229,6 +259,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'payment-change': rule(
+    'payment',
     3,
     ['confirm-payment'],
     [
@@ -238,6 +269,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ['Makseandmete muutus', 'Võltsitud arve võib suunata tegeliku makse teisele kontole.'],
   ),
   'reply-to-mismatch': rule(
+    'identity',
     2,
     ['verify-independently'],
     [
@@ -250,6 +282,7 @@ export const findings: Record<FindingId, FindingDefinition> = {
     ],
   ),
   'html-email': rule(
+    'content',
     1,
     ['avoid-link'],
     [
@@ -259,6 +292,97 @@ export const findings: Record<FindingId, FindingDefinition> = {
     [
       'Kleebitud tekstis on HTML-märgistus',
       'HTML-kirjas võib lingi silt erineda sihtaadressist. OpenShield käsitleb märgistust lihttekstina.',
+    ],
+  ),
+  'defanged-url': rule(
+    'address',
+    2,
+    ['avoid-link'],
+    [
+      'Defanged address',
+      'The address uses substitutions such as [.] or hxxps. People often use these substitutions to share addresses as plain text.',
+    ],
+    [
+      'Muudetud kujul aadress',
+      'Aadressis kasutatakse asendusi, näiteks [.] või hxxps. Nii jagatakse aadresse sageli lihttekstina.',
+    ],
+  ),
+  'hostname-formatting': rule(
+    'address',
+    2,
+    ['verify-independently'],
+    [
+      'Unusual hostname formatting',
+      'The hostname uses encoded characters or a nonstandard separator. Compare the parsed hostname with the address you expected.',
+    ],
+    [
+      'Hostinime ebatavaline kuju',
+      'Hostinimes on kodeeritud märke või ebatavaline eraldaja. Võrdle tuvastatud hostinime oodatud aadressiga.',
+    ],
+  ),
+  'link-text-mismatch': rule(
+    'identity',
+    4,
+    ['avoid-link'],
+    [
+      'Displayed link and destination differ',
+      'The link shows one hostname but points to another. Check the destination independently before following it.',
+    ],
+    [
+      'Kuvatav link ja sihtkoht erinevad',
+      'Link kuvab üht hostinime, kuid suunab teisele. Kontrolli sihtkohta sõltumatu kanali kaudu.',
+    ],
+  ),
+  'personal-information': rule(
+    'information',
+    4,
+    ['protect-credentials'],
+    [
+      'Request for identity information',
+      'The text asks for information such as an identity number or an identity document. Confirm who needs it and why before sharing.',
+    ],
+    [
+      'Isikuandmete küsimine',
+      'Tekstis küsitakse näiteks isikukoodi või isikut tõendavat dokumenti. Enne jagamist kontrolli, kes neid andmeid vajab ja miks.',
+    ],
+  ),
+  'account-verification': rule(
+    'identity',
+    3,
+    ['avoid-link'],
+    [
+      'Account verification tied to access',
+      'The message makes continued access conditional on confirming the account. Check for the request in the official app or site.',
+    ],
+    [
+      'Juurdepääs seotakse konto kinnitamisega',
+      'Sõnum seob juurdepääsu säilimise konto kinnitamisega. Kontrolli palvet ametlikus rakenduses või veebilehel.',
+    ],
+  ),
+  'delivery-verification': rule(
+    'information',
+    3,
+    ['avoid-link'],
+    [
+      'Delivery tied to a request for details',
+      'The text ties a parcel release or delivery problem to confirming an address or entering contact details. Check with the carrier independently.',
+    ],
+    [
+      'Paki kättesaamine seotakse andmete küsimisega',
+      'Tekst seob paki kättesaamise või tarneprobleemi aadressi või kontaktandmete kinnitamisega. Kontrolli saadetist vedaja ametlikus kanalis.',
+    ],
+  ),
+  'impersonation-payment': rule(
+    'identity',
+    4,
+    ['confirm-payment'],
+    [
+      'Claimed authority with a transfer request',
+      'The sender claims to be someone with authority and asks for a bank transfer. Confirm their identity and the request through a separate channel.',
+    ],
+    [
+      'Juhi või vastutaja nimel esitatud maksepalve',
+      'Saatja väidab end olevat juht või vastutaja ning palub teha ülekande. Kinnita saatja isik ja palve eraldi kanalis.',
     ],
   ),
 };
@@ -273,8 +397,8 @@ export const actions: Record<ActionId, Bilingual> = {
     et: 'Enne allika kontrollimist ära ava tundmatuid linke ega manuseid.',
   },
   'protect-credentials': {
-    en: 'Keep passwords, payment details, and one-time codes private.',
-    et: 'Hoia paroolid, makseandmed ja ühekordsed koodid enda teada.',
+    en: 'Keep passwords, identity documents, payment details, and one-time codes private.',
+    et: 'Hoia paroolid, isikut tõendavad dokumendid, makseandmed ja ühekordsed koodid enda teada.',
   },
   'confirm-payment': {
     en: 'Confirm payment instructions with the intended recipient using a contact method you already trust.',
@@ -310,6 +434,10 @@ type MessageFinding = Extract<
   FindingId,
   | 'urgency'
   | 'credentials-request'
+  | 'personal-information'
+  | 'account-verification'
+  | 'delivery-verification'
+  | 'impersonation-payment'
   | 'unusual-payment'
   | 'prize'
   | 'secrecy'
@@ -318,6 +446,22 @@ type MessageFinding = Extract<
 >;
 
 export const messagePatterns: readonly (readonly [MessageFinding, RegExp])[] = [
+  [
+    'personal-information',
+    /\b(?:send|share|provide|upload|submit|saada|jaga|sisesta|esita)\s+[^.!?\n]{0,40}?(?:national ID(?: number)?|social security number|passport(?: (?:photo|scan|number))?|identity document|isikukood(?:i)?|passikoopia(?:t)?|isikut tõendav(?:at)? dokument(?:i)?)\b/iu,
+  ],
+  [
+    'account-verification',
+    /\b(?:to (?:keep|restore|retain) (?:your )?access|(?:kontole )?juurdepääsu säilitamiseks|ligipääsu taastamiseks)\b[^.!?\n]{0,45}\b(?:verif(?:y|ication) (?:your |the )?account|confirm (?:your |the )?account|kinnita (?:oma )?konto|konto kinnitamine)\b/iu,
+  ],
+  [
+    'delivery-verification',
+    /\b(?:to (?:release|deliver) (?:your |the )?(?:parcel|package)|(?:paki|saadetise) kättesaamiseks|tarne ebaõnnestus)\b[^.!?\n]{0,55}\b(?:(?:confirm|update|enter) (?:your )?(?:delivery address|phone number)|(?:kinnita|uuenda|sisesta) (?:oma )?(?:aadress|telefoninumber))\b/iu,
+  ],
+  [
+    'impersonation-payment',
+    /\b(?:i(?:'m| am) your (?:manager|supervisor|director)|olen sinu (?:juht|ülemus|direktor))\b[^\n]{0,80}?(?:\bwire (?:the |this )?(?:money|payment)|\bmake (?:a |the )?bank transfer|\btee (?:palun )?ülekanne|\bkanna raha üle)\b/iu,
+  ],
   [
     'urgency',
     /\b(?:act now|(?:respond|pay|confirm) immediately|within (?:\d{1,2}|one|two|three) hours?|final (?:warning|notice)|last chance|tegutse kohe|viimane hoiatus|maksa kohe|vasta kohe|kinnita kohe|\d{1,2} tunni jooksul)\b/iu,
@@ -328,11 +472,11 @@ export const messagePatterns: readonly (readonly [MessageFinding, RegExp])[] = [
   ],
   [
     'unusual-payment',
-    /\b(?:(?:pay|send|buy|purchase|maksa|saada|osta)\b[^.!?\n]{0,40}\b(?:gift cards?|bitcoin|crypto(?:currency)?|kinkekaar(?:t|did|te)|krüptoraha|redelivery fee)|(?:pay|maksa)\s+(?:(?:a|the|small)\s+){0,3}(?:delivery fee|tollitasu|pakitasu|kohaletoimetamise tasu))\b/iu,
+    /\b(?:(?:pay|send|buy|purchase|maksa|saada|osta)\b[^.!?\n]{0,40}\b(?:gift cards?|bitcoin|crypto(?:currency)?|kinkekaar(?:t|did|te)|krüptoraha|redelivery fee)|(?:pay|maksa|tasu)\s+(?:(?:a|the|small)\s+){0,3}(?:delivery fee|tollitasu|pakitasu|kohaletoimetamise tasu)|pay\s+(?:(?:a|the|small)\s+){0,3}(?:processing|handling|release) fee\s+to\s+(?:claim|collect|release)\b|(?:maksa|tasu)\s+auhinna\s+kättesaamiseks\s+(?:teenustasu|käsitlustasu))\b/iu,
   ],
   [
     'prize',
-    /\b(?:you(?:'ve| have) won|claim your prize|guaranteed (?:returns|profit)|oled võitnud|võta auhind välja|garanteeritud tootlus)\b/iu,
+    /\b(?:you(?:'ve| have) won(?=\s*(?:$|[.!?])|\s+(?:(?:a|the)\s+)?(?:raffle|prize|giveaway|lottery|sweepstakes)\b)|claim your prize|guaranteed (?:returns|profit)|oled võitnud(?=\s*(?:$|[.!?])|\s+(?:auhinna|loosimisel|loterii)\b)|võta auhind välja|garanteeritud tootlus)\b/iu,
   ],
   [
     'secrecy',

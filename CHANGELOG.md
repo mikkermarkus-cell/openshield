@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Added common defanged address forms, unusual hostname formatting, and hostname mismatch in simple HTML and Markdown links.
+- Expanded bilingual rules for identity requests, account access, parcel issues, and authority-based payment requests.
+- Added finding severity, categories, evidence sources, email field coverage, and an insufficient-information outcome. Kept legacy scan entry points and heuristic weights.
+- Expanded browser verification to Chromium, Firefox, and WebKit and added a reproducible synthetic benchmark.
+- Added optional hostname lookup contracts with a local consent gate, with no live provider integration.
+- Fixed handling of folded duplicate email headers and updated the test runner to a patched Vitest release.
+
 ## 0.1.0
 
 - Added local, deterministic analysis for URLs, messages, and pasted email text.

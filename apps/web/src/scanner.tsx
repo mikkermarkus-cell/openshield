@@ -1,25 +1,14 @@
-import {
-  AlertCircle,
-  CheckCircle2,
-  FlaskConical,
-  Info,
-  LockKeyhole,
-  ScanLine,
-  TriangleAlert,
-  X,
-} from 'lucide-react';
+import { FlaskConical, LockKeyhole, ScanLine, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { analyzeEmail, analyzeMessage, analyzeUrl, limits } from '@openshield/core';
 import type { Assessment } from '@openshield/core';
-import { actions, findings } from '@openshield/rules';
 import type { Locale, ScanKind } from '@openshield/shared';
 import { copy } from './content';
 import { href, toolIcons, toolRoutes } from './navigation';
+import { ScanResult } from './scan-result';
 
-type Assessed = Extract<Assessment, { status: 'assessed' }>;
 const analyzers = { url: analyzeUrl, message: analyzeMessage, email: analyzeEmail };
-const riskIcons = { low: CheckCircle2, caution: TriangleAlert, high: AlertCircle };
 
 export function Scanner({ kind, locale }: { kind: ScanKind; locale: Locale }) {
   const [input, setInput] = useState('');
@@ -29,8 +18,12 @@ export function Scanner({ kind, locale }: { kind: ScanKind; locale: Locale }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const t = copy[locale];
   const tool = t.tools[kind];
-  const error = assessment?.status === 'invalid' ? t.errors[assessment.error] : undefined;
   const overLimit = input.length > limits[kind];
+  const error = overLimit
+    ? t.errors['too-long']
+    : assessment?.status === 'invalid'
+      ? t.errors[assessment.error]
+      : undefined;
   const limitLabel = new Intl.NumberFormat(locale).format(limits[kind]);
   const inputAttributes = {
     id: 'scan-input',
@@ -138,74 +131,8 @@ export function Scanner({ kind, locale }: { kind: ScanKind; locale: Locale }) {
         </p>
       </form>
       {assessment?.status === 'assessed' && (
-        <Result result={assessment} locale={locale} heading={heading} />
+        <ScanResult result={assessment} locale={locale} heading={heading} />
       )}
     </div>
-  );
-}
-
-function Result({
-  result,
-  locale,
-  heading,
-}: {
-  result: Assessed;
-  locale: Locale;
-  heading: React.RefObject<HTMLHeadingElement | null>;
-}) {
-  const t = copy[locale];
-  const Icon = riskIcons[result.risk];
-  return (
-    <section className="result" aria-labelledby="result-heading">
-      <div className={'result-summary risk-' + result.risk}>
-        <Icon size={25} aria-hidden="true" />
-        <div>
-          <h2 id="result-heading" ref={heading} tabIndex={-1}>
-            {t.risk[result.risk]}
-          </h2>
-          <p>{t.riskText[result.risk]}</p>
-        </div>
-      </div>
-      <div className="result-body">
-        {result.url ? (
-          <dl className="result-details">
-            <dt>{t.hostname}</dt>
-            <dd>
-              <bdi>{result.url.hostname}</bdi>
-            </dd>
-          </dl>
-        ) : (
-          <dl className="result-details">
-            <dt>{t.urlCount}</dt>
-            <dd>{result.urlsChecked}</dd>
-          </dl>
-        )}
-        {result.url?.inferredScheme && <p className="result-note">{t.inferred}</p>}
-        {result.urlLimitReached && <p className="result-note">{t.urlLimit}</p>}
-        {result.findings.length > 0 && (
-          <>
-            <h3>{t.findings}</h3>
-            <ul className="findings-list">
-              {result.findings.map(({ id }) => (
-                <li key={id}>
-                  <strong>{findings[id].title[locale]}</strong>
-                  <p>{findings[id].explanation[locale]}</p>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        <h3>{t.actions}</h3>
-        <ul className="action-list">
-          {result.actions.map((id) => (
-            <li key={id}>{actions[id][locale]}</li>
-          ))}
-        </ul>
-        <p className="privacy-note">
-          <Info size={16} aria-hidden="true" />
-          {t.estimate}
-        </p>
-      </div>
-    </section>
   );
 }

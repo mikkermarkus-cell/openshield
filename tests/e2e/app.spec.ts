@@ -1,6 +1,53 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('empty scans show an accessible error and recover on editing', async ({ page }) => {
+  for (const [route, label, action] of [
+    ['url', 'URL to inspect', 'Check URL'],
+    ['message', 'Message to inspect', 'Check message'],
+    ['email', 'Email to inspect', 'Analyze email'],
+  ] as const) {
+    await page.goto('./#/' + route);
+    const field = page.getByRole('textbox', { name: label });
+    const alert = page.getByRole('alert');
+    await expect(field).toBeEmpty();
+    await expect(page.getByRole('button', { name: 'Clear' })).toBeDisabled();
+    await page.getByRole('button', { name: action }).click();
+    await expect(alert).toBeVisible();
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
+    await expect(field).toHaveAccessibleDescription(/Enter something to inspect/);
+    await expect(field).toBeFocused();
+    await field.fill('example.test');
+    await expect(alert).toHaveCount(0);
+    await expect(field).toHaveAttribute('aria-invalid', 'false');
+  }
+});
+
+test('reduced motion disables scanner button transitions and smooth scrolling', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./#/url');
+  const action = page.getByRole('button', { name: 'Check URL' });
+  await expect(action).not.toHaveCSS('transition-duration', '0s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect
+    .poll(() => page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches))
+    .toBe(true);
+  await expect(action).toHaveCSS('transition-duration', '0s');
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+});
+
+test('a punctuation-only message receives a focused insufficient-information result', async ({
+  page,
+}) => {
+  await page.goto('./#/message');
+  await page.getByRole('textbox', { name: 'Message to inspect' }).fill('...?!');
+  await page.getByRole('button', { name: 'Check message' }).click();
+  await expect(page.getByRole('heading', { name: 'Insufficient information' })).toBeFocused();
+});
+
 test('URL scanner validates, explains warnings, and clears stale results', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('link', { name: 'Check a link' }).click();
@@ -13,7 +60,7 @@ test('URL scanner validates, explains warnings, and clears stale results', async
   await page.getByRole('button', { name: 'Load an example' }).click();
   await expect(page.getByRole('alert')).toHaveCount(0);
   await field.press('Enter');
-  const result = page.getByRole('heading', { name: 'High concern' });
+  const result = page.getByRole('heading', { name: 'Multiple warning indicators' });
   await expect(result).toBeFocused();
   await expect(page.getByText('User information before the hostname')).toBeVisible();
   await expect(page.getByText('account-check.invalid', { exact: true })).toBeVisible();
@@ -21,18 +68,23 @@ test('URL scanner validates, explains warnings, and clears stale results', async
   await field.fill('example.test');
   await expect(result).toHaveCount(0);
   await field.press('Enter');
-  await expect(page.getByRole('heading', { name: 'No indicators found' })).toBeVisible();
+  const clearResult = page.getByRole('heading', { name: 'No warning indicators detected' });
+  await expect(clearResult).toBeVisible();
   await expect(page.getByText(/Verify the source before acting/)).toBeVisible();
   await page.getByRole('button', { name: 'Clear' }).click();
   await expect(field).toHaveValue('');
-  await expect(page.getByRole('heading', { name: 'No indicators found' })).toHaveCount(0);
+  await expect(clearResult).toHaveCount(0);
 });
 
 test('mobile menu, keyboard access, and bilingual controls', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('./');
+  await page.bringToFront();
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeAttached();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await expect(skip).toBeFocused();
+  await expect(skip).toHaveCSS('outline-style', 'solid');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   const menu = page.getByRole('button', { name: 'Navigation menu' });
@@ -46,7 +98,7 @@ test('mobile menu, keyboard access, and bilingual controls', async ({ page }) =>
   await page.getByRole('link', { name: /Sõnumi kontroll/ }).click();
   await page.getByRole('button', { name: 'Lisa näidis' }).click();
   await page.getByRole('button', { name: 'Kontrolli sõnumit' }).click();
-  await expect(page.getByRole('heading', { name: 'Suur kahtlus' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Mitu ohumärki' })).toBeVisible();
   await expect(page.getByText('Tundlike andmete küsimine')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.reload();
@@ -117,18 +169,20 @@ test('submitted data makes no requests, becomes no markup, and leaves no stored 
   await expect(page.getByText('From and Reply-To domains differ')).toBeVisible();
   await expect(page.getByText('HTML markup in the pasted text')).toBeVisible();
   await expect(page.locator('img')).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'High concern' })).not.toContainText(marker);
+  const result = page.getByRole('region', { name: 'Multiple warning indicators' });
+  await expect(result).not.toContainText(marker);
   expect(page.url()).toBe(base + '/#/email');
   await page.getByRole('link', { name: 'URL Scanner' }).click();
   await page
     .getByRole('textbox', { name: 'URL to inspect' })
     .fill('https://example.invalid/' + marker);
   await page.getByRole('button', { name: 'Check URL' }).click();
-  await expect(page.getByRole('heading', { name: 'No indicators found' })).toBeVisible();
+  const clearResult = page.getByRole('heading', { name: 'No warning indicators detected' });
+  await expect(clearResult).toBeVisible();
   await page.getByRole('link', { name: 'Message Scanner' }).click();
   await page.getByRole('textbox', { name: 'Message to inspect' }).fill('A private note: ' + marker);
   await page.getByRole('button', { name: 'Check message' }).click();
-  await expect(page.getByRole('heading', { name: 'No indicators found' })).toBeVisible();
+  await expect(clearResult).toBeVisible();
   await page.getByRole('link', { name: 'Email Analyzer' }).click();
   await expect(page.getByRole('textbox', { name: 'Email to inspect' })).toHaveValue('');
   expect(
@@ -147,6 +201,7 @@ test('submitted data makes no requests, becomes no markup, and leaves no stored 
 });
 
 test('automated accessibility checks across pages and themes', async ({ page }) => {
+  test.setTimeout(90_000);
   for (const theme of ['dark', 'light'] as const) {
     await page.goto('./');
     if (theme === 'light')
@@ -166,7 +221,9 @@ test('automated accessibility checks across pages and themes', async ({ page }) 
       if (route === '#/url') {
         await page.getByRole('button', { name: 'Load an example' }).click();
         await page.getByRole('button', { name: 'Check URL' }).click();
-        await expect(page.getByRole('heading', { name: 'High concern' })).toBeVisible();
+        await expect(
+          page.getByRole('heading', { name: 'Multiple warning indicators' }),
+        ).toBeVisible();
       }
       const result = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

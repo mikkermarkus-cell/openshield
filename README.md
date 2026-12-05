@@ -1,10 +1,10 @@
 # OpenShield
 
-OpenShield v0.1.0 is a free, open-source toolkit for spotting phishing and scam indicators in URLs, messages, and pasted email text. The React app runs its deterministic TypeScript rules in your browser. It requires no account, API key, or subscription.
+OpenShield v0.2.0 is a free, open-source toolkit for spotting phishing and scam indicators in URLs, messages, and pasted email text. The React app runs its deterministic TypeScript rules in your browser. It requires no account, API key, or subscription.
 
-- **URL Scanner** shows the parsed hostname and flags signals such as user information before the hostname, unusual IP notation, internationalized domains, and possible redirects.
-- **Message Scanner** highlights common scam tactics and checks embedded links as text.
-- **Email Analyzer** checks the subject and body and can compare simple `From` and `Reply-To` addresses.
+- **URL Scanner** shows the parsed hostname and flags signals such as user information before the hostname, unusual IP notation, internationalized domains, possible redirects, and common defanged address forms.
+- **Message Scanner** highlights common scam tactics and checks embedded links as text, and compares visible and actual hostnames in supported link formats.
+- **Email Analyzer** checks the subject and body and shows which parts were available to inspect, and can compare simple `From` and `Reply-To` addresses.
 - **Online Safety Guide** covers independent verification and what to do after clicking or sharing information.
 
 The app supports English and Estonian and has light and dark themes. It does not open submitted links or transmit or persist scan text. The scanners assess pasted text. They cannot verify a live site’s reputation or authenticate an email sender. Heuristic results can miss scams or flag legitimate content. Verify sensitive requests independently.
@@ -28,11 +28,12 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-pnpm exec playwright install --with-deps chromium
+pnpm exec playwright install --with-deps chromium firefox webkit
 pnpm test:e2e
+pnpm evaluate
 ```
 
-The browser suite serves the production build. Set `OPENSHIELD_CHROMIUM_PATH` to use an existing compatible Chromium binary. Run `pnpm preview` to inspect the production build in `apps/web/dist`.
+The browser suite serves the production build in Chromium, Firefox, and WebKit. On Windows, install the Playwright browsers without `--with-deps`. Set `OPENSHIELD_CHROMIUM_PATH` to use an existing compatible Chromium binary. Run `pnpm preview` to inspect the production build in `apps/web/dist`.
 
 ## Repository map
 
@@ -43,11 +44,13 @@ The browser suite serves the production build. Set `OPENSHIELD_CHROMIUM_PATH` to
 | `packages/rules`  | Signal weights and bilingual explanations and actions                          |
 | `packages/shared` | Result contracts and input limits                                              |
 | `tests`           | Unit, integration, and Chromium browser tests                                  |
+| `evaluation`      | Synthetic benchmark fixtures and runner                                        |
 | `docs`            | Architecture, library API, privacy, threat model, deployment, and verification |
 
 - [Architecture](docs/architecture.md) and [library usage](docs/core-api.md)
 - [Privacy](docs/privacy.md), [threat model](docs/threat-model.md), and [limitations](docs/limitations.md)
 - [Static deployment](docs/deployment.md) and [implementation report](docs/verification.md)
+- [Synthetic evaluation](docs/evaluation.md) and [optional provider contracts](docs/threat-intelligence.md)
 - [Contributing](CONTRIBUTING.md), [security reporting](SECURITY.md), and [roadmap](ROADMAP.md)
 
 Licensed under the [Apache License 2.0](LICENSE).

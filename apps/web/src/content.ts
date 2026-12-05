@@ -1,4 +1,12 @@
-import type { InputError, Locale, Risk, ScanKind } from '@openshield/shared';
+import type {
+  EmailCoverage,
+  EvidenceSource,
+  FindingSeverity,
+  InputError,
+  Locale,
+  Outcome,
+  ScanKind,
+} from '@openshield/shared';
 
 export type Route = 'home' | ScanKind | 'guide' | 'privacy' | 'about' | 'docs' | 'missing';
 type Article = { title: string; intro: string; sections: readonly (readonly [string, string])[] };
@@ -41,9 +49,15 @@ type Copy = {
   clear: string;
   scan: Record<ScanKind, string>;
   errors: Record<InputError, string>;
-  risk: Record<Risk, string>;
-  riskText: Record<Risk, string>;
-  estimate: string;
+  outcome: Record<Outcome, string>;
+  outcomeText: Record<Outcome, string>;
+  limitsOfScan: Record<ScanKind, string>;
+  evidence: Record<EvidenceSource, string>;
+  severity: Record<FindingSeverity, string>;
+  evidenceLabel: string;
+  emailCoverageLabel: string;
+  emailCoverage: Record<EmailCoverage, string>;
+  emailCoverageMissing: string;
   findings: string;
   actions: string;
   hostname: string;
@@ -78,8 +92,8 @@ const en: Copy = {
         'Inspect a link for unusual domains, misleading addresses, and other phishing indicators.',
       intro: 'Paste a link to check its address and look for common phishing indicators.',
       label: 'URL to inspect',
-      placeholder: 'https://example.com',
-      sample: 'http://example.com@account-check.invalid/verify-account',
+      placeholder: 'https://example.test',
+      sample: 'http://example.test@account-check.invalid/verify-account',
     },
     message: {
       name: 'Message Scanner',
@@ -128,16 +142,54 @@ const en: Copy = {
   errors: {
     empty: 'Enter something to inspect.',
     'too-long': 'This input exceeds the character limit shown below.',
-    'invalid-url': 'Enter a complete HTTP or HTTPS address or a hostname such as example.com.',
+    'invalid-url': 'Enter a complete HTTP or HTTPS address or a hostname such as example.test.',
     'unsupported-scheme': 'Only HTTP and HTTPS addresses can be inspected.',
   },
-  risk: { low: 'No indicators found', caution: 'Use caution', high: 'High concern' },
-  riskText: {
-    low: 'The scanner found no indicators covered by its rules. Verify the source before acting.',
-    caution: 'Review the indicators below and verify the source independently.',
-    high: 'Several indicators or a strong combination warrant extra caution. Pause and verify the source independently.',
+  outcome: {
+    'no-indicators': 'No warning indicators detected',
+    indicators: 'Suspicious indicators detected',
+    'multiple-indicators': 'Multiple warning indicators',
+    insufficient: 'Insufficient information',
   },
-  estimate: 'This is a heuristic assessment. Use it as one part of your decision.',
+  outcomeText: {
+    'no-indicators':
+      'The rules found no covered warning signs in the material provided. Verify the source before acting.',
+    indicators: 'Review the evidence below and verify the source independently.',
+    'multiple-indicators':
+      'The combination of warning signs warrants extra caution. Pause and verify the source independently.',
+    insufficient:
+      'There was too little usable content for a complete assessment. Try adding the original text or more context.',
+  },
+  limitsOfScan: {
+    url: 'OpenShield reads the address locally. Site ownership, reputation, and the final destination remain unverified.',
+    message:
+      'OpenShield checks the text you pasted. The sender’s identity and the truth of their claims remain unverified.',
+    email:
+      'OpenShield checks pasted text and simple headers. Sender authenticity and attachments remain outside this assessment.',
+  },
+  evidence: {
+    url: 'URL',
+    message: 'Message',
+    subject: 'Subject',
+    body: 'Email body',
+    headers: 'Email headers',
+    'embedded-link': 'Embedded link',
+  },
+  severity: {
+    contextual: 'Contextual indicator',
+    moderate: 'Moderate indicator',
+    strong: 'Strong indicator',
+  },
+  evidenceLabel: 'Found in',
+  emailCoverageLabel: 'Email fields assessed',
+  emailCoverage: {
+    headers: 'Header block',
+    sender: 'From',
+    'reply-to': 'Reply-To',
+    subject: 'Subject',
+    body: 'Body',
+  },
+  emailCoverageMissing: 'No usable fields',
   findings: 'What the scanner found',
   actions: 'What you can do',
   hostname: 'Parsed hostname',
@@ -216,7 +268,7 @@ const en: Copy = {
         ],
         [
           'How risk is calculated',
-          'Each distinct rule contributes points once. A score of zero means no covered indicators were found. Scores from one to five indicate caution. Six or more indicate high concern. Scores are rule weights and have no statistical calibration.',
+          'Each distinct rule contributes points once. Findings are grouped into warning levels. A scan can also report too little usable text. The weights represent heuristics and have no statistical calibration.',
         ],
         [
           'What the scanner can see',
@@ -256,8 +308,8 @@ const et: Copy = {
         'Kontrolli, kas lingis on ebatavalisi domeene, eksitavaid aadresse või muid andmepüügi tunnuseid.',
       intro: 'Kleebi link, et kontrollida selle aadressi ja leida levinud andmepüügi tunnuseid.',
       label: 'Kontrollitav URL',
-      placeholder: 'https://example.com',
-      sample: 'http://example.com@kontroll.invalid/kinnita-konto',
+      placeholder: 'https://example.test',
+      sample: 'http://example.test@kontroll.invalid/kinnita-konto',
     },
     message: {
       name: 'Sõnumi kontroll',
@@ -303,16 +355,54 @@ const et: Copy = {
   errors: {
     empty: 'Sisesta kontrollitav tekst.',
     'too-long': 'Sisend ületab allpool toodud tähemärgipiirangut.',
-    'invalid-url': 'Sisesta täielik HTTP- või HTTPS-aadress või hostinimi, näiteks example.com.',
+    'invalid-url': 'Sisesta täielik HTTP- või HTTPS-aadress või hostinimi, näiteks example.test.',
     'unsupported-scheme': 'Kontrollida saab ainult HTTP- ja HTTPS-aadresse.',
   },
-  risk: { low: 'Ohumärke ei leitud', caution: 'Ole ettevaatlik', high: 'Suur kahtlus' },
-  riskText: {
-    low: 'Tööriist ei leidnud reeglites kirjeldatud tunnuseid. Kontrolli allikat enne tegutsemist.',
-    caution: 'Vaata allpool leitud tunnuseid ja kontrolli allikat sõltumatu kanali kaudu.',
-    high: 'Mitu ohumärki või nende kombinatsioon nõuab erilist ettevaatust. Peatu ja kontrolli allikat sõltumatu kanali kaudu.',
+  outcome: {
+    'no-indicators': 'Ohumärke ei leitud',
+    indicators: 'Leiti kahtlasi ohumärke',
+    'multiple-indicators': 'Mitu ohumärki',
+    insufficient: 'Teavet ei ole piisavalt',
   },
-  estimate: 'See on reeglipõhine hinnang. Arvesta otsustamisel ka muu teabega.',
+  outcomeText: {
+    'no-indicators':
+      'Reeglites kirjeldatud ohumärke sisendis ei leitud. Kontrolli allikat enne tegutsemist.',
+    indicators: 'Vaata allpool leitud tunnuseid ja kontrolli allikat sõltumatu kanali kaudu.',
+    'multiple-indicators':
+      'Ohumärkide koosmõju nõuab erilist ettevaatust. Peatu ja kontrolli allikat sõltumatu kanali kaudu.',
+    insufficient:
+      'Täielikuks hinnanguks oli liiga vähe kasutatavat teavet. Lisa algne tekst või rohkem taustateavet.',
+  },
+  limitsOfScan: {
+    url: 'OpenShield loeb aadressi kohapeal. Veebilehe omanik, maine ja lõplik sihtkoht jäävad kontrollimata.',
+    message:
+      'OpenShield kontrollib kleebitud teksti. Saatja isik ja tema väidete tõesus jäävad kontrollimata.',
+    email:
+      'OpenShield kontrollib kleebitud teksti ja lihtsaid päiseid. Hinnang ei hõlma saatja ehtsuse kontrolli ega manuseid.',
+  },
+  evidence: {
+    url: 'URL',
+    message: 'Sõnum',
+    subject: 'Teema',
+    body: 'Kirja sisu',
+    headers: 'Kirja päised',
+    'embedded-link': 'Tekstis olev link',
+  },
+  severity: {
+    contextual: 'Taustast sõltuv ohumärk',
+    moderate: 'Mõõdukas ohumärk',
+    strong: 'Tugev ohumärk',
+  },
+  evidenceLabel: 'Tuvastamise koht',
+  emailCoverageLabel: 'Kontrollitud väljad',
+  emailCoverage: {
+    headers: 'Päiseplokk',
+    sender: 'Saatja',
+    'reply-to': 'Vastuse aadress',
+    subject: 'Teema',
+    body: 'Sisu',
+  },
+  emailCoverageMissing: 'Kasutatavaid välju ei leitud',
   findings: 'Leitud ohumärgid',
   actions: 'Mida saad teha',
   hostname: 'Tuvastatud hostinimi',
@@ -391,7 +481,7 @@ const et: Copy = {
         ],
         [
           'Riskitaseme arvutus',
-          'Iga reegel lisab punkte üks kord. Null punkti tähendab, et reeglites kirjeldatud tunnuseid ei leitud. Üks kuni viis punkti tähendab ettevaatust ja vähemalt kuus punkti suurt kahtlust. Punktidel puudub statistiline kalibreering.',
+          'Iga reegel lisab punkte üks kord. Tulemused rühmitatakse ohumärkide järgi. Tööriist annab ka teada, kui tekstis on hinnanguks liiga vähe teavet. Punktidel puudub statistiline kalibreering.',
         ],
         [
           'Mida tööriist näeb',
