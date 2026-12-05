@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes target the current 0.2.x line. The deployed scanner is static and scans locally. Dependency and browser-tooling findings are in the [verification report](docs/verification.md).
+Security fixes target the current 0.3.x line. The scanner is static and scans locally. Dependency and browser-tooling findings are in the [verification report](docs/phase-2-verification.md).
 
 ## Vulnerability reporting
 

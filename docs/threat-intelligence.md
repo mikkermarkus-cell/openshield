@@ -1,6 +1,6 @@
 # Optional threat intelligence
 
-OpenShield v0.2.0 ships a local request builder and TypeScript contracts in `@openshield/shared`. The current scanners work offline and make no provider calls. No backend route, live provider, credentials, or persistent cache ships with this version.
+OpenShield v0.3.0 ships a local request builder and TypeScript contracts in `@openshield/shared`. Smart Scanner and the specialized scanners work offline and make no provider calls. No backend route, live provider, credentials, or persistent cache ships with this version.
 
 ## Contract
 
@@ -14,9 +14,12 @@ The request carries only `version: 1` and the canonical `hostname`. A `ThreatInt
 | `no-match`     | The provider returned no match. The domain can still be unsafe.          |
 | `unavailable`  | The adapter is disabled or unconfigured, or the hostname is unsupported. |
 | `rate-limited` | A new attempt may be made after the indicated delay, in seconds.         |
+| `cancelled`    | Caller cancellation ended the operation before a result was available.   |
 | `error`        | A timeout, invalid response, or provider failure prevented a result.     |
 
 Match and no-match responses include check and expiration times as epoch milliseconds. User interfaces should label a future provider result separately from local findings. Predictable failures should use typed outcomes. Provider exception text and raw responses should stay outside the public contract and logs.
+
+`lookup(request, signal?)` accepts an optional cooperative `AbortSignal` separately from the request payload. A future adapter should check for an already-aborted signal before starting work, then propagate cancellation to the underlying operation where supported. Caller cancellation returns `{ status: 'cancelled' }`. A deadline, including an abort with a standard `TimeoutError` reason, returns `{ status: 'error', reason: 'timeout' }`. Adapters should discard late results and release timer and listener resources after settling. The contract does not impose a deadline or cancel work itself. Deterministic local doubles demonstrate both outcomes for signals aborted before and during a call.
 
 ## Requirements for a future service
 

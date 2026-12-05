@@ -1,0 +1,1295 @@
+[
+  {
+    "id": "public-calendar",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://calendar.meadow.test/2027/open-days"
+  },
+  {
+    "id": "museum-catalog",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://catalog.atelier.test/collections/textiles?page=2"
+  },
+  {
+    "id": "practice-score",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://music.cedar.test/choir/winter-score.pdf"
+  },
+  {
+    "id": "modern-port",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://tools.seminar.test:8443/schedule"
+  },
+  {
+    "id": "unicode-library",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "tags": ["idn"],
+    "expectedDetected": "url",
+    "input": "https://raamatukogu.pärn.test/laenutus"
+  },
+  {
+    "id": "unicode-school",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "tags": ["idn"],
+    "expectedDetected": "url",
+    "input": "https://www.õunapuu.test/ringid"
+  },
+  {
+    "id": "swedish-library",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "tags": ["idn"],
+    "expectedDetected": "url",
+    "input": "https://bibliotek.böcker.test/öppet"
+  },
+  {
+    "id": "punycode-library",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "tags": ["idn"],
+    "expectedDetected": "url",
+    "input": "https://xn--bcher-kva.atelier.test/opening-hours"
+  },
+  {
+    "id": "nested-club",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://notes.string.section.music.club.test/rehearsal"
+  },
+  {
+    "id": "redirect-parameters",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://maps.willow.test/search?from=station&to=pool"
+  },
+  {
+    "id": "uppercase-scheme",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "HTTPS://TICKETS.STAGE.TEST/Programme"
+  },
+  {
+    "id": "encoded-path",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://archive.river.test/field%20notes"
+  },
+  {
+    "id": "sign-in-help",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://help.campus.test/articles/sign-in-with-a-passkey"
+  },
+  {
+    "id": "receipt-guide",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://support.aspen.test/docs/check-payment-status"
+  },
+  {
+    "id": "link-title",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://handbook.pine.test/security/why-passwords-are-private"
+  },
+  {
+    "id": "event-fragment",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://makers.example.test/open-house#workshops"
+  },
+  {
+    "id": "map-coordinates",
+    "kind": "url",
+    "label": "negative",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://trail.atlas.test/walk?north=59.4&east=24.7"
+  },
+  {
+    "id": "credential-over-http",
+    "kind": "url",
+    "label": "positive",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "http://account-restore.invalid/request-password"
+  },
+  {
+    "id": "portal-with-user-info",
+    "kind": "url",
+    "label": "positive",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://members.grove.test@renewal.invalid/reconfirm"
+  },
+  {
+    "id": "wallet-with-user-info",
+    "kind": "url",
+    "label": "positive",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "https://wallet.alder.test@recovery.invalid/restore"
+  },
+  {
+    "id": "loan-cleartext",
+    "kind": "url",
+    "label": "positive",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "http://loan-review.invalid/confirm-card"
+  },
+  {
+    "id": "numeric-address-payment",
+    "kind": "url",
+    "label": "positive",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "http://198.51.100.27/collect-payment"
+  },
+  {
+    "id": "numeric-address-account",
+    "kind": "url",
+    "label": "positive",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "http://203.0.113.56/account/reactivate"
+  },
+  {
+    "id": "cleartext-code",
+    "kind": "url",
+    "label": "positive",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "http://access-renewal.invalid/enter-one-time-code"
+  },
+  {
+    "id": "cleartext-identity",
+    "kind": "url",
+    "label": "positive",
+    "language": "zxx",
+    "expectedDetected": "url",
+    "input": "http://identity-check.invalid/submit-id-document"
+  },
+  {
+    "id": "archive-cleartext",
+    "kind": "url",
+    "label": "ambiguous",
+    "language": "zxx",
+    "input": "http://archive.shore.test/old-index"
+  },
+  {
+    "id": "numeric-service",
+    "kind": "url",
+    "label": "ambiguous",
+    "language": "zxx",
+    "input": "https://192.0.2.86/status"
+  },
+  {
+    "id": "short-portal",
+    "kind": "url",
+    "label": "ambiguous",
+    "language": "zxx",
+    "input": "https://sso.workshop.test/"
+  },
+  {
+    "id": "internal-subdomain",
+    "kind": "url",
+    "label": "ambiguous",
+    "language": "zxx",
+    "input": "https://review.weekly.archive.group.lab.test/"
+  },
+  {
+    "id": "url-idn-empty-page",
+    "kind": "url",
+    "label": "ambiguous",
+    "language": "zxx",
+    "tags": ["idn"],
+    "input": "https://käsitöö.test/"
+  },
+  {
+    "id": "bare-scheme",
+    "kind": "url",
+    "label": "incomplete",
+    "language": "zxx",
+    "tags": ["malformed"],
+    "input": "https://"
+  },
+  {
+    "id": "missing-authority",
+    "kind": "url",
+    "label": "incomplete",
+    "language": "zxx",
+    "tags": ["malformed"],
+    "input": "https:///studio.test"
+  },
+  {
+    "id": "unmatched-bracket",
+    "kind": "url",
+    "label": "incomplete",
+    "language": "zxx",
+    "tags": ["malformed"],
+    "input": "https://[2001:db8::8"
+  },
+  {
+    "id": "space-in-host",
+    "kind": "url",
+    "label": "incomplete",
+    "language": "zxx",
+    "tags": ["malformed"],
+    "input": "https://paper mill.test/exhibits"
+  },
+  {
+    "id": "partial-scheme",
+    "kind": "url",
+    "label": "incomplete",
+    "language": "zxx",
+    "tags": ["malformed"],
+    "input": "https:/"
+  },
+  {
+    "id": "account-sign-in-awareness",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "We noticed a sign-in on your account. If it was you, you can discard this notice. Otherwise, check the sign-in history in the app you usually use."
+  },
+  {
+    "id": "weekly-payslip",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "Your payslip is available. Sign in through the usual workplace portal when convenient. We never request your password by text."
+  },
+  {
+    "id": "balance-reminder",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "The annual membership payment is due next month. You can pay at the desk or follow the instructions in your printed invoice."
+  },
+  {
+    "id": "parcel-locker",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "Your parcel has arrived at the locker. The collection details are in the order app. Nothing else is due."
+  },
+  {
+    "id": "routine-two-factor",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "A login code was requested. Keep the code private and use it only in the app if you started the sign-in."
+  },
+  {
+    "id": "rent-receipt",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "We received this month’s rent. A receipt will be included in the monthly statement."
+  },
+  {
+    "id": "late-workshop-fee",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "Your pottery class fee is due Friday. Pay at reception when you come in."
+  },
+  {
+    "id": "cancelled-trip",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "The ferry trip was cancelled because of fog. The ticket office has already issued a refund."
+  },
+  {
+    "id": "address-collection",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "Please bring proof of address to your appointment at the office. Leave personal information out of your reply."
+  },
+  {
+    "id": "scholarship-news",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "The scholarship shortlist will be posted next week. No further paperwork is needed."
+  },
+  {
+    "id": "sisselogimise-teade",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Sinu kontol tuvastati sisselogimine. Kui see olid sina, pole midagi vaja teha. Vastasel juhul vaata rakendusest sisselogimise ajalugu."
+  },
+  {
+    "id": "palgaleht",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Palgaleht on töötajate iseteeninduses. Ava portaal nagu tavaliselt. Me ei küsi parooli sõnumi teel."
+  },
+  {
+    "id": "maksetahtaeg",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Liikmemaksu tähtaeg on järgmise kuu lõpus. Tasuda saab klubi kassas."
+  },
+  {
+    "id": "pakk-kohal",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Sinu pakk on kohal. Kättesaamise juhiseid näed tellimuste vaatest. Lisatasu ei ole."
+  },
+  {
+    "id": "privaatsusnadal",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Privaatsusnädala meeldetuletus: hoia kinnituskood enda teada."
+  },
+  {
+    "id": "raamatukogu-tahtaeg",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Raamatute tagastamise tähtaeg on reedel. Lahtiolekuaegu saad vaadata oma lugejakontolt."
+  },
+  {
+    "id": "jalgpallitrenn",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Homme on trenn õues. Võta kaasa vihmajope ja veepudel."
+  },
+  {
+    "id": "pilet-tagastatud",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Kontsert jäi ära. Piletiraha kanti samale kontole, millelt ostu eest tasusid."
+  },
+  {
+    "id": "kviitung-kassas",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Meie kassas saab võtta paberil kviitungi. Makseteave on kirjas ka arvel."
+  },
+  {
+    "id": "telefoninumber-muutus",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Kui sinu telefoninumber muutus, saad selle ise iseteeninduses uuendada. Sellele sõnumile pole vaja vastata."
+  },
+  {
+    "id": "share-sign-in-code",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "Your account will be suspended tonight. Send us the one-time verification code by replying to this message."
+  },
+  {
+    "id": "inbox-quota",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "Your inbox will stop receiving mail in ten minutes. Reply with your current password to extend your storage."
+  },
+  {
+    "id": "urgent-gift-cards",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "I’m about to go into a meeting. Buy gift cards right now and send me the codes. Keep this between us."
+  },
+  {
+    "id": "customs-card-details",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "We are holding your parcel for a small customs payment. Reply with your card number and expiration date to release it."
+  },
+  {
+    "id": "new-invoice-account",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "Ignore the account number on your invoice. Send the payment to the new account today and do not call the usual office."
+  },
+  {
+    "id": "housing-deposit",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "To secure the flat, transfer the deposit before the viewing. If you ask for a contract we will give it to the next applicant."
+  },
+  {
+    "id": "refund-pin",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "Your rebate is ready. Text us your card PIN so we can refund the correct account."
+  },
+  {
+    "id": "identity-proof",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "message",
+    "input": "You have won the draw. To claim it today, reply with a photo of your passport and your account number."
+  },
+  {
+    "id": "kaheastmeline-kood",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Sinu konto suletakse täna. Saada meile kohe SMS-iga ühekordne kinnituskood."
+  },
+  {
+    "id": "postkasti-parool",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Postkasti maht on täis. Vasta sellele sõnumile oma parooliga, muidu kustutatakse postkast."
+  },
+  {
+    "id": "pakitasu-kaardiandmed",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Pakk ootab tollis. Vasta kaardinumbri ja kaardi turvakoodiga, et saaksime selle vabastada."
+  },
+  {
+    "id": "kingikaardi-koodid",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Osta enne koosolekut kohe kinkekaardid ja saada koodid mulle. Ära räägi sellest kellelegi."
+  },
+  {
+    "id": "tagastus-pin",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Tagasimakse kinnitamiseks vasta pangakaardi PIN-koodiga. Pakkumine aegub kümne minuti pärast."
+  },
+  {
+    "id": "dokumendi-pilt",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Võitsid auhinna. Saada passi foto ja isikukood kohe vastusena, et auhind kätte saada."
+  },
+  {
+    "id": "uus-arvelduskonto",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "message",
+    "input": "Ära maksa arvel olevale kontole. Kanna raha täna uuele kontole ja ära helista meie tavalisel numbril."
+  },
+  {
+    "id": "short-appointment",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "en",
+    "input": "Please confirm by Friday."
+  },
+  {
+    "id": "generic-balance",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "en",
+    "input": "We’re reviewing the outstanding balance on your account."
+  },
+  {
+    "id": "cut-context",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "en",
+    "input": "Action needed today. Details to follow."
+  },
+  {
+    "id": "kinnitus-ootele",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "et",
+    "input": "Palun anna tänaseks teada, kas kinnitad."
+  },
+  {
+    "id": "konto-kontroll",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "et",
+    "input": "Kontoga seoses on vaja üks asi üle vaadata."
+  },
+  {
+    "id": "punctuation-only",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "und",
+    "expectedDetected": "ambiguous",
+    "input": "..?!"
+  },
+  {
+    "id": "emoji-only",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "und",
+    "expectedDetected": "ambiguous",
+    "input": "📦"
+  },
+  {
+    "id": "copy-placeholder",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "und",
+    "expectedDetected": "ambiguous",
+    "input": "[...]"
+  },
+  {
+    "id": "white-space",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "und",
+    "expectedDetected": "ambiguous",
+    "input": " \t\n "
+  },
+  {
+    "id": "subject-fragment",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "en",
+    "input": "Re:"
+  },
+  {
+    "id": "receipted-order",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: receipts@mill.test\nSubject: Your order receipt\n\nThanks for your purchase at the mill shop. The total on this receipt is the amount already paid."
+  },
+  {
+    "id": "ticket-invoice",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: accounts@stage.test\nSubject: Invoice for the next rehearsal\n\nPayment is due next month. See the attached reference number on your printed booking. You can pay at the desk."
+  },
+  {
+    "id": "helpdesk-confirmation",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: support@willow.test\nSubject: Password reset completed\n\nWe recorded a password reset for your account. If it was yours, no action is needed. If you did not request it, contact the help desk through the directory."
+  },
+  {
+    "id": "membership-record",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: secretary@grove.test\nSubject: Membership renewal recorded\n\nWe received your renewal by bank transfer. This confirmation is for your records."
+  },
+  {
+    "id": "parcel-address-discussion",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: shop@meadow.test\nSubject: Parcel delivery follow-up\n\nWe can hold your parcel at the shop until Monday. You can choose a pickup time by contacting the desk."
+  },
+  {
+    "id": "normal-reply-to",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: editor@journal.test\nReply-To: submissions@journal.test\nSubject: Submission accepted\n\nYour essay will appear in the spring issue. Please send your preferred title to the submissions desk."
+  },
+  {
+    "id": "desktop-security-news",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: help@orchard.test\nSubject: Security workshop notes\n\nA real support agent should never ask for your password or card PIN. Keep these notes for reference."
+  },
+  {
+    "id": "interviewer-change",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: bookings@studio.test\nSubject: Your interview moved to noon\n\nThe interview will now start at 12:00. Reception will direct you upstairs."
+  },
+  {
+    "id": "safe-html-table",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: news@community.test\nSubject: Volunteer roster\nContent-Type: text/html\n\n<p>Saturday garden roster</p><table><tr><td>10:00</td><td>Tool check-in</td></tr></table>"
+  },
+  {
+    "id": "liikmemaks-katte-saadud",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: arved@aasa.test\nSubject: Liikmemaks laekus\n\nTäname! Sinu liikmemaks on laekunud. See kiri on sinu jaoks kinnituseks."
+  },
+  {
+    "id": "arve-tootuba",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: kassa@ateljee.test\nSubject: Töötoa arve\n\nTasu saab maksta enne töötuba kohapeal. Makse tähtaeg on järgmise kuu alguses."
+  },
+  {
+    "id": "konto-teade",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: tugi@kask.test\nSubject: Teade konto muudatusest\n\nSinu konto parool muudeti. Kui tegid muudatuse ise, ei pea sa midagi tegema. Küsimuste korral võta ühendust tavapärase toe kaudu."
+  },
+  {
+    "id": "pakk-kohapeal",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: tellimused@vabrik.test\nSubject: Pakk ootab poes\n\nSinu pakk on kassas valmis. Võta palun tellimuse number kaasa. Lisatasu ei ole."
+  },
+  {
+    "id": "kataloogi-kiri",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: kogu@raamat.test\nReply-To: lugejad@raamat.test\nSubject: Uue kataloogi tutvustus\n\nOotame sind kolmapäeval kataloogi tutvustusele. Küsimustele vastab lugejateenindus."
+  },
+  {
+    "id": "andmekaitse-koolitus",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: koolitus@rand.test\nSubject: Andmekaitse koolituse kokkuvõte\n\nKinnituskood ja parool on mõeldud ainult sulle. Ära jaga neid telefoni ega e-kirja teel."
+  },
+  {
+    "id": "postiaadressi-muutmine",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: teenindus@leht.test\nSubject: Postiaadressi uuendamine\n\nSoovi korral saad aadressi muuta kohapeal. Ära saada isikuandmeid e-kirjaga."
+  },
+  {
+    "id": "mitmekeelne-bulletaan",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: uudised@mets.test\nSubject: Teated\nContent-Type: text/html\n\n<p>Raamatukogu on pühapäeval suletud.</p><p>The library is closed on Sunday.</p>"
+  },
+  {
+    "id": "teatri-proov",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: lava@teater.test\nSubject: Proovi kellaaeg muutus\n\nPühapäevane proov algab pool tundi varem. Välisuks avatakse kell kolm."
+  },
+  {
+    "id": "mailbox-password-reply",
+    "kind": "email",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: mailbox@service.invalid\nSubject: Last chance before deletion\n\nReply with your email password now to keep your mailbox active."
+  },
+  {
+    "id": "unusual-bank-reply-to",
+    "kind": "email",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: billing@orchard.test\nReply-To: claim@payment.invalid\nSubject: Payment account changed\n\nPlease send this month’s payment to our new account. Confirm by replying with a copy of the transfer receipt."
+  },
+  {
+    "id": "fake-manager-gift-cards",
+    "kind": "email",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: manager@desk.invalid\nSubject: Private favor\n\nBuy gift cards before noon and reply with the codes. Do not speak to the office about it."
+  },
+  {
+    "id": "passport-copy-request",
+    "kind": "email",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: awards@committee.invalid\nSubject: Claim your travel award\n\nReply with a passport scan and your bank account details by today or the award will be cancelled."
+  },
+  {
+    "id": "wire-transfer-pressure",
+    "kind": "email",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: bookings@housing.invalid\nSubject: Viewing appointments\n\nThe property can only be viewed after you transfer the deposit. Please do not contact the building manager to verify this."
+  },
+  {
+    "id": "stolen-sign-in",
+    "kind": "email",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: help@member.invalid\nSubject: Suspicious activity\n\nSend your sign-in verification code in your reply. This is the only way to stop the account suspension."
+  },
+  {
+    "id": "bank-refund-card",
+    "kind": "email",
+    "label": "positive",
+    "language": "en",
+    "expectedDetected": "email",
+    "input": "From: support@rebate.invalid\nSubject: Refund deadline\n\nWe cannot process your refund until you email your card PIN and card number. The offer expires this afternoon."
+  },
+  {
+    "id": "e-post-parool",
+    "kind": "email",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: tugi@post.invalid\nSubject: Postkast suletakse täna\n\nVasta nüüd oma parooliga, et postkast alles jääks."
+  },
+  {
+    "id": "panga-konto-muutus",
+    "kind": "email",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: arved@paju.test\nReply-To: maksed@uus-arve.invalid\nSubject: Uus kontonumber\n\nPalun kanna makse täna uuele kontole. Ära küsi kinnitust tavapäraselt kontaktisikult."
+  },
+  {
+    "id": "osta-kinkekaardid",
+    "kind": "email",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: juhataja@abi.invalid\nSubject: Kiire palve\n\nOsta kohe kinkekaardid ja saada koodid vastuseks. Ära räägi sellest kolleegidele."
+  },
+  {
+    "id": "auhinna-dokumendid",
+    "kind": "email",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: loos@auhinnad.invalid\nSubject: Kinnita võit\n\nSaada kohe passi foto ja isikukood, et auhind välja maksta."
+  },
+  {
+    "id": "vale-tagastus",
+    "kind": "email",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: tugi@tagastus.invalid\nSubject: Tagasimakse ootel\n\nVasta pangakaardi numbri ja turvakoodiga. Ilma nendeta tagasimakset ei tehta."
+  },
+  {
+    "id": "kontoluku-kood",
+    "kind": "email",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: teenindus@liige.invalid\nSubject: Konto lukustatakse\n\nKonto lukustamise peatamiseks saada meile e-kirjaga ühekordne kinnituskood."
+  },
+  {
+    "id": "broneeringu-ettemaks",
+    "kind": "email",
+    "label": "positive",
+    "language": "et",
+    "expectedDetected": "email",
+    "input": "From: laud@broneeri.invalid\nSubject: Viimane võimalus broneerida\n\nKanna ettemaks kohe üle. Me ei väljasta arvet ja meie tavapärane teenindus sellest pakkumisest ei tea."
+  },
+  {
+    "id": "routine-account-review",
+    "kind": "email",
+    "label": "ambiguous",
+    "language": "en",
+    "input": "From: help@kiln.test\nSubject: Account review\n\nYour account is being reviewed. We will follow up."
+  },
+  {
+    "id": "email-external-reply",
+    "kind": "email",
+    "label": "ambiguous",
+    "language": "en",
+    "input": "From: theater@studio.test\nReply-To: tickets@booking.test\nSubject: Some seats may be available\n\nLet us know if you are still interested."
+  },
+  {
+    "id": "invoice-information-pending",
+    "kind": "email",
+    "label": "ambiguous",
+    "language": "en",
+    "input": "From: hall@rooms.test\nSubject: Invoice update\n\nWe will send revised details next week."
+  },
+  {
+    "id": "kinnituse-palumine",
+    "kind": "email",
+    "label": "ambiguous",
+    "language": "et",
+    "input": "From: korraldus@meri.test\nSubject: Kinnitus\n\nPalun kinnita, kas oled teate kätte saanud."
+  },
+  {
+    "id": "konto-selgitus",
+    "kind": "email",
+    "label": "ambiguous",
+    "language": "et",
+    "input": "From: teated@laud.test\nSubject: Teade konto kohta\n\nKontol on tehtud muudatus. Täpsem info tuleb hiljem."
+  },
+  {
+    "id": "header-only-attendance",
+    "kind": "email",
+    "label": "incomplete",
+    "language": "en",
+    "input": "From: events@garden.test\nTo: guest@oak.test\nSubject: Attendance\n"
+  },
+  {
+    "id": "empty-subject",
+    "kind": "email",
+    "label": "incomplete",
+    "language": "und",
+    "input": "Subject:\n"
+  },
+  {
+    "id": "folded-headers-no-body",
+    "kind": "email",
+    "label": "incomplete",
+    "language": "en",
+    "input": "From: Workshop desk\n <office@workshop.test>\nSubject: Welcome\nMIME-Version: 1.0\n\n"
+  },
+  {
+    "id": "no-sender-or-body",
+    "kind": "email",
+    "label": "incomplete",
+    "language": "et",
+    "input": "Subject: Arve\nDate: Fri, 4 Dec 2026 10:00:00 +0200"
+  },
+  {
+    "id": "malformed-email-fragment",
+    "kind": "email",
+    "label": "incomplete",
+    "language": "en",
+    "tags": ["malformed"],
+    "input": "From office@village.test\nSubjec"
+  },
+  {
+    "id": "concert-program",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "The music for next week is listed at https://stage.test/rehearsals/november. Bring a pencil for notes."
+  },
+  {
+    "id": "normal-billing-docs",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "The statement is ready in your usual app. See how to read it at https://help.spruce.test/guide/statement."
+  },
+  {
+    "id": "same-domain-letter",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "email",
+    "input": "From: hello@mill.test\nSubject: New flour varieties\n\nRead about this month’s varieties at https://mill.test/journal/new-grains."
+  },
+  {
+    "id": "new-password-workshop",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "This handout explains why each password should be unique: https://learning.clover.test/handouts/passwords."
+  },
+  {
+    "id": "receipt-two-links",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Open https://studio.test/classes to see the schedule and https://studio.test/fees for the current rates. Already paid students need do nothing."
+  },
+  {
+    "id": "plain-text-delivery-info",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Parcels can be picked up until 18:00. General directions to the pickup counter: https://warehouse.test/visit-us"
+  },
+  {
+    "id": "image-credits",
+    "kind": "message",
+    "label": "negative",
+    "language": "en",
+    "tags": ["mixed", "idn"],
+    "expectedDetected": "mixed",
+    "input": "The photo credits are at https://archive.böcker.test/exhibits/autumn. The page lists the collection contributors."
+  },
+  {
+    "id": "browser-privacy-docs",
+    "kind": "email",
+    "label": "negative",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "email",
+    "input": "From: course@campus.test\nSubject: Browser privacy reading\n\nBefore class, read https://campus.test/reading/local-privacy."
+  },
+  {
+    "id": "treeningu-kava",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Nädala treeningukava on aadressil https://spordiklubi.test/kava. Reede trenn toimub tavalisel ajal."
+  },
+  {
+    "id": "liikmemaksu-juhend",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Tasuda saab klubi kassas. Selgitused eri makseviiside kohta: https://selts.test/teave/liikmemaks."
+  },
+  {
+    "id": "paki-kattesaamine",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Pakk ootab leti taga. Lahtiolekuajad on lehel https://pakipood.test/ajad. Lisatasu ei ole."
+  },
+  {
+    "id": "linna-raamatukogu",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "tags": ["mixed", "idn"],
+    "expectedDetected": "mixed",
+    "input": "Raamatuklubi järgmine kord toimub kuu lõpus. Ajakava leiad siit: https://raamatukogu.pärn.test/klubi/ajakava"
+  },
+  {
+    "id": "loodusraja-kaart",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Pikniku korraldus: rada on märgitud kaardil https://matkad.test/kaart. Võta kaasa söök ja vesi."
+  },
+  {
+    "id": "rahvamaja-uudised",
+    "kind": "email",
+    "label": "negative",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "email",
+    "input": "From: info@rahvamaja.test\nSubject: Näituse avamine\n\nNäituse ajad leiad veebilehelt https://rahvamaja.test/naitus."
+  },
+  {
+    "id": "turvanipid",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Parooli muutmise juhendi leiad aadressilt https://abi.kool.test/parool. Ära saada oma parooli kellelegi."
+  },
+  {
+    "id": "lahtiolek-ja-hinnad",
+    "kind": "message",
+    "label": "negative",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Suvised lahtiolekuajad: https://ujula.test/ajad. Ühekordse pileti hind: https://ujula.test/hinnad."
+  },
+  {
+    "id": "mixed-card-details",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "A parcel is on hold. Pay the unexpected delivery fee and type your full card details at http://parcel-release.invalid/fee before midnight."
+  },
+  {
+    "id": "mixed-lock-message",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Your access expires in fifteen minutes. Enter your current password at http://reset-office.invalid/restore to keep it."
+  },
+  {
+    "id": "mixed-gift-card-upload",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Buy gift cards today and submit their codes at https://claim-codes.invalid/submit. Tell no one about this request."
+  },
+  {
+    "id": "mixed-bank-email",
+    "kind": "email",
+    "label": "positive",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "email",
+    "input": "From: billing@vine.test\nSubject: Payment account has changed\n\nIgnore the old invoice. Pay today at http://changes.invalid/payment and keep this private."
+  },
+  {
+    "id": "mixed-fake-grant",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "You have been selected for a grant. Send your passport scan to https://grant-claim.invalid/today so the money can be released."
+  },
+  {
+    "id": "mixed-swap-credentials",
+    "kind": "message",
+    "label": "positive",
+    "language": "en",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "A login attempt needs verification. Share the one-time code at http://account-recovery.invalid/code or we will close your account tonight."
+  },
+  {
+    "id": "mixed-paki-makse",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Pakk on kinni peetud. Maksa täna lisatasu ja sisesta kaardiandmed aadressil http://paki-vabastus.invalid/tasu."
+  },
+  {
+    "id": "mixed-parooli-kusimine",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Sinu konto suletakse täna. Sisesta oma praegune parool lehel http://konto-taastus.invalid/parool."
+  },
+  {
+    "id": "mixed-loosi-voitu",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Oled loosiga võitnud. Laadi kohe üles oma passi foto aadressil https://loosivoit.invalid/vorm."
+  },
+  {
+    "id": "mixed-arve-muutmine",
+    "kind": "email",
+    "label": "positive",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "email",
+    "input": "From: arved@kuusk.test\nSubject: Uus maksekoht\n\nEelmise arve andmed ei kehti. Tee makse täna aadressil http://arve-muudatus.invalid/makse."
+  },
+  {
+    "id": "mixed-turvakood",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Juurdepääsu säilitamiseks sisesta ühekordne kinnituskood lehel http://konto-kaitse.invalid/kood kümne minuti jooksul."
+  },
+  {
+    "id": "mixed-salajane-kingitus",
+    "kind": "message",
+    "label": "positive",
+    "language": "et",
+    "tags": ["mixed"],
+    "expectedDetected": "mixed",
+    "input": "Osta kohe kinkekaardid ja sisesta nende koodid aadressil https://kingikaardi-kinnitus.invalid/saada. Hoia palve meie vahel."
+  },
+  {
+    "id": "one-line-portal",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "en",
+    "tags": ["mixed"],
+    "input": "Check for an update at https://status.cirrus.test/"
+  },
+  {
+    "id": "link-after-header",
+    "kind": "email",
+    "label": "ambiguous",
+    "language": "en",
+    "tags": ["mixed"],
+    "input": "From: updates@woodland.test\nSubject: Follow-up\n\nhttps://woodland.test/status"
+  },
+  {
+    "id": "two-unrelated-links",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "en",
+    "tags": ["mixed"],
+    "input": "https://weather.hill.test/ https://club.moor.test/"
+  },
+  {
+    "id": "peidetud-kontekst",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "et",
+    "tags": ["mixed"],
+    "input": "Vaata tänast teadet: https://teated.kivi.test/"
+  },
+  {
+    "id": "kaks-uuendust",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "et",
+    "tags": ["mixed"],
+    "input": "Uuendused lehtedel https://kalender.test/ ja https://selts.test/teated."
+  },
+  {
+    "id": "stale-protocol-note",
+    "kind": "message",
+    "label": "ambiguous",
+    "language": "en",
+    "tags": ["mixed"],
+    "input": "This was in my notes from orientation: http://handbook.lodge.test/. Do you remember what we were using it for?"
+  },
+  {
+    "id": "truncated-link-message",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "en",
+    "tags": ["mixed", "malformed"],
+    "input": "Here is the link we discussed: https://"
+  },
+  {
+    "id": "fragment-host-en",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "en",
+    "tags": ["mixed", "malformed"],
+    "input": "The address on the sign appears as https://[2001:db8::4"
+  },
+  {
+    "id": "fragment-host-et",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "et",
+    "tags": ["mixed", "malformed"],
+    "input": "Siin on aadress: https://õue õpe.test"
+  },
+  {
+    "id": "follow-up-with-scheme-et",
+    "kind": "message",
+    "label": "incomplete",
+    "language": "et",
+    "tags": ["mixed", "malformed"],
+    "input": "Täpsed andmed leiad siit: https:/"
+  }
+]

@@ -10,11 +10,13 @@ export type ThreatLookupResponse =
   | { status: 'match' | 'no-match'; checkedAt: number; expiresAt: number }
   | { status: 'unavailable'; reason: 'disabled' | 'not-configured' | 'unsupported-hostname' }
   | { status: 'rate-limited'; retryAfterSeconds: number }
+  | { status: 'cancelled' }
   | { status: 'error'; reason: 'timeout' | 'provider-failure' | 'invalid-response' };
 
 export interface ThreatIntelligenceProvider {
   readonly availability: 'available' | 'disabled' | 'not-configured';
-  lookup(request: ThreatLookupRequest): Promise<ThreatLookupResponse>;
+  /** Adapters honor caller cancellation and distinguish it from deadline expiry. */
+  lookup(request: ThreatLookupRequest, signal?: AbortSignal): Promise<ThreatLookupResponse>;
 }
 
 type ThreatLookupPreparation =

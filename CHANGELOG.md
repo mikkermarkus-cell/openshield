@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Added the Smart Scanner as the homepage entry point, with automatic input routing and manual URL, message, and email modes.
+- Shared accessible forms and results across scanners. Added localized guidance, expandable evidence details, and a clipboard summary that omits submitted content.
+- Treats internationalized names, deeply nested domains, account wording, and routine HTML formatting as context when they appear alone. Added context for optional gift-card purchases.
+- Expanded synthetic evaluation, kept the historical set, and added Smart Scanner privacy, accessibility, and browser regressions.
+- Extended future provider contracts with cancellation and timeout outcomes. Scans continue to run locally.
+
 ## 0.2.0
 
 - Added common defanged address forms, unusual hostname formatting, and hostname mismatch in simple HTML and Markdown links.

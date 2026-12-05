@@ -2,19 +2,14 @@ import {
   ArrowDownRight,
   ArrowRight,
   BookOpen,
-  Check,
   Code2,
   ExternalLink,
   Github,
   Globe2,
-  Link2,
   LockKeyhole,
-  Mail,
   Menu,
-  MessageSquareText,
   Moon,
   ScanLine,
-  Shield,
   ShieldCheck,
   Sun,
   X,
@@ -233,35 +228,6 @@ function Brand() {
   );
 }
 
-function ShieldIllustration() {
-  return (
-    <div className="shield-illustration" aria-hidden="true">
-      <div className="scan-grid" />
-      <div className="scan-orbit orbit-outer" />
-      <div className="scan-orbit orbit-middle" />
-      <div className="scan-orbit orbit-inner" />
-      <div className="scan-cross cross-horizontal" />
-      <div className="scan-cross cross-vertical" />
-      <span className="scan-point point-top" />
-      <span className="scan-point point-right" />
-      <span className="scan-point point-bottom" />
-      <span className="scan-marker marker-top">
-        <Link2 size={23} />
-      </span>
-      <span className="scan-marker marker-right">
-        <Mail size={21} />
-      </span>
-      <span className="scan-marker marker-bottom">
-        <MessageSquareText size={22} />
-      </span>
-      <div className="shield-center">
-        <Shield size={112} strokeWidth={1.35} />
-        <Check className="shield-check" size={43} strokeWidth={2.2} />
-      </div>
-    </div>
-  );
-}
-
 function Home({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
@@ -279,8 +245,8 @@ function Home({ locale }: { locale: Locale }) {
               <span>{t.hero.accent}</span>
             </h1>
             <p className="hero-lead">{t.hero.lead}</p>
-            <div className="hero-actions flex flex-wrap items-center gap-3">
-              <a className="button button-primary" href={href('url')}>
+            <div className="hero-actions">
+              <a className="button button-secondary" href={href('url')}>
                 <ScanLine size={18} aria-hidden="true" />
                 {t.hero.start}
                 <ArrowRight size={17} aria-hidden="true" />
@@ -291,7 +257,7 @@ function Home({ locale }: { locale: Locale }) {
               </a>
             </div>
           </div>
-          <ShieldIllustration />
+          <Scanner locale={locale} />
         </div>
         <div className="container trust-bar">
           <span>

@@ -1,6 +1,6 @@
 # Architecture
 
-The browser accepts one URL, message, or email at a time. Submission calls a synchronous core function with a string in memory. The browser maps rule IDs, actions, and evidence sources to English or Estonian and renders the result as text.
+The browser accepts one URL, message, or email at a time. The homepage Smart Scanner calls `analyzeSmart` with a string in memory. The core infers the input format, routes to a specialized analyzer, and returns a localized-copy key for the reason. Manual selection changes the analyzer while retaining the inferred type. The specialized routes call the existing entry points directly. The browser maps identifiers to English or Estonian and renders the result as text.
 
 | Package              | Responsibility                                                                                                  |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -12,6 +12,8 @@ The browser accepts one URL, message, or email at a time. Submission calls a syn
 Core validates the original input length before parsing. It normalizes a bounded copy for lexical checks, keeps raw text available for syntactic checks, and records the kind of evidence that triggered each finding. A finding contributes its rule weight once even when several sections contain evidence. Evidence labels can identify a subject, body, header block, or embedded link. They contain no matched excerpts.
 
 Core keeps the legacy `risk` and `score` values. The multiple-warning outcome requires a score of at least six and at least one moderate or strong finding. Other positive scores yield suspicious indicators. An email without a usable body can still show subject or header findings. With no findings it is marked insufficient. A complete assessment with zero indicators has a no-indicators outcome. A zero-indicator result with insufficient usable content or truncated link coverage has an insufficient-information outcome. Invalid input returns the existing structured error. Weights represent heuristics and have no probability interpretation.
+
+An internationalized hostname, deeply nested domain, account wording, or ordinary HTML formatting can appear in legitimate content. When these features appear without another warning signal, the assessment reports them as observations. The same features can provide supporting context when another finding is present. The browser renders these observations in the technical details.
 
 Vite resolves source inside the workspace. Node consumers resolve compiled JavaScript. The browser uses hash routes and relative static assets. Navigation unmounts the scanner and releases its app state. The production Content Security Policy limits resource loading and blocks network connections and form submissions. The development server uses its ordinary hot-reload transport.
 

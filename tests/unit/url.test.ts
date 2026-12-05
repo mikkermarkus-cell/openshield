@@ -76,10 +76,14 @@ describe('URL indicators', () => {
       findings: [{ id: 'mixed-script' }, { id: 'idn' }],
     });
     expect(analyzeUrl('https://tõru.invalid/')).toMatchObject({
-      risk: 'caution',
-      findings: [{ id: 'idn' }],
+      risk: 'low',
+      findings: [],
+      observations: [{ id: 'idn' }],
     });
-    expect(analyzeUrl('https://xn--tru-ona.invalid/')).toMatchObject({ findings: [{ id: 'idn' }] });
+    expect(analyzeUrl('https://xn--tru-ona.invalid/')).toMatchObject({
+      findings: [],
+      observations: [{ id: 'idn' }],
+    });
   });
 
   it('flags invisible characters and unusually deep hostnames', () => {

@@ -7,6 +7,7 @@ import type {
   Outcome,
   ScanKind,
 } from '@openshield/shared';
+import type { ClassificationReason, DetectedInput, SmartMode } from '@openshield/core';
 
 export type Route = 'home' | ScanKind | 'guide' | 'privacy' | 'about' | 'docs' | 'missing';
 type Article = { title: string; intro: string; sections: readonly (readonly [string, string])[] };
@@ -47,7 +48,32 @@ type Copy = {
   privacy: string;
   sample: string;
   clear: string;
+  paste: string;
+  pasteUnavailable: string;
   scan: Record<ScanKind, string>;
+  smart: {
+    name: string;
+    intro: string;
+    label: string;
+    placeholder: string;
+    sample: string;
+    submit: string;
+    modeLabel: string;
+    modes: Record<SmartMode, string>;
+    detectedLabel: string;
+    detected: Record<DetectedInput, string>;
+    reasons: Record<ClassificationReason, string>;
+  };
+  result: {
+    details: string;
+    context: string;
+    limits: string;
+    embeddedLimits: string;
+    ambiguousLimits: string;
+    copy: string;
+    copied: string;
+    copyUnavailable: string;
+  };
   errors: Record<InputError, string>;
   outcome: Record<Outcome, string>;
   outcomeText: Record<Outcome, string>;
@@ -128,7 +154,7 @@ const en: Copy = {
     account: 'No account needed',
   },
   toolsHeading: 'Choose a scanner',
-  toolsIntro: 'Pick the tool that matches what you’ve received.',
+  toolsIntro: 'Open a dedicated tool if you already know what you want to check.',
   useTool: 'Open tool',
   safetyTitle: 'Recognize common scam tactics',
   safetyText:
@@ -138,7 +164,49 @@ const en: Copy = {
   privacy: 'Your input stays in this tab. The scanner never opens links.',
   sample: 'Load an example',
   clear: 'Clear',
+  paste: 'Paste',
+  pasteUnavailable: 'Clipboard access is unavailable. Paste directly into the input field.',
   scan: { url: 'Check URL', message: 'Check message', email: 'Analyze email' },
+  smart: {
+    name: 'Smart Scanner',
+    intro: 'Automatically identifies links, messages, and emails.',
+    label: 'Link, message, or email',
+    placeholder: 'Paste what you received…',
+    sample:
+      'Final warning: Your account will be suspended. Verify now at https://account-check.invalid/verify-account',
+    submit: 'Check input',
+    modeLabel: 'Scan mode',
+    modes: { auto: 'Auto', url: 'Link', message: 'Message', email: 'Email' },
+    detectedLabel: 'Detected input',
+    detected: {
+      url: 'Link',
+      message: 'Message',
+      email: 'Email',
+      mixed: 'Text with links',
+      ambiguous: 'Unclear',
+    },
+    reasons: {
+      'standalone-url': 'The input looks like a standalone web address.',
+      'email-headers': 'The text includes recognizable email headers.',
+      'embedded-links': 'The text includes one or more web addresses.',
+      'plain-text': 'The input looks like a plain-text message.',
+      'insufficient-shape':
+        'There is too little recognizable information to identify the format. Add context or choose a scan mode.',
+      'input-limit': 'The input exceeded the length limit before its format could be checked.',
+    },
+  },
+  result: {
+    details: 'Technical details',
+    context: 'Context for this scan',
+    limits: 'What OpenShield can’t verify',
+    embeddedLimits:
+      'For embedded links, site ownership, reputation, and the final destination remain unverified.',
+    ambiguousLimits:
+      'The available text cannot establish the source or intent. Verify through a channel you already trust.',
+    copy: 'Copy summary',
+    copied: 'Summary copied.',
+    copyUnavailable: 'Clipboard access is unavailable. Select the summary below to copy it.',
+  },
   errors: {
     empty: 'Enter something to inspect.',
     'too-long': 'This input exceeds the character limit shown below.',
@@ -341,7 +409,7 @@ const et: Copy = {
     account: 'Kontot pole vaja',
   },
   toolsHeading: 'Vali tööriist',
-  toolsIntro: 'Vali tööriist selle järgi, mida soovid kontrollida.',
+  toolsIntro: 'Kui tead, mida soovid kontrollida, ava vastav tööriist.',
   useTool: 'Ava tööriist',
   safetyTitle: 'Tunne ära levinud pettusevõtted',
   safetyText:
@@ -351,7 +419,49 @@ const et: Copy = {
   privacy: 'Sinu sisend jääb sellele vahekaardile. Tööriist ei ava linke.',
   sample: 'Lisa näidis',
   clear: 'Tühjenda',
+  paste: 'Kleebi',
+  pasteUnavailable: 'Lõikepuhvrile puudub juurdepääs. Kleebi tekst otse sisestusväljale.',
   scan: { url: 'Kontrolli URL-i', message: 'Kontrolli sõnumit', email: 'Analüüsi e-kirja' },
+  smart: {
+    name: 'Nutikas skanner',
+    intro: 'Tuvastab automaatselt lingid, sõnumid ja e-kirjad.',
+    label: 'Link, sõnum või e-kiri',
+    placeholder: 'Kleebi siia saadud link või tekst…',
+    sample:
+      'Viimane hoiatus: sinu konto suletakse. Kinnita konto kohe aadressil https://kontroll.invalid/kinnita-konto',
+    submit: 'Kontrolli sisendit',
+    modeLabel: 'Kontrollirežiim',
+    modes: { auto: 'Automaatne', url: 'Link', message: 'Sõnum', email: 'E-kiri' },
+    detectedLabel: 'Tuvastatud sisend',
+    detected: {
+      url: 'Link',
+      message: 'Sõnum',
+      email: 'E-kiri',
+      mixed: 'Linkidega tekst',
+      ambiguous: 'Ebaselge',
+    },
+    reasons: {
+      'standalone-url': 'Sisend näib olevat eraldiseisev veebiaadress.',
+      'email-headers': 'Tekst sisaldab äratuntavaid e-kirja päiseid.',
+      'embedded-links': 'Tekst sisaldab üht või mitut veebiaadressi.',
+      'plain-text': 'Sisend näib olevat lihttekstis sõnum.',
+      'insufficient-shape':
+        'Sisendi liigi tuvastamiseks on liiga vähe äratuntavat teavet. Lisa konteksti või vali kontrollirežiim.',
+      'input-limit': 'Sisend ületas pikkusepiirangu enne, kui selle liiki sai kontrollida.',
+    },
+  },
+  result: {
+    details: 'Tehnilised üksikasjad',
+    context: 'Kontrolli taustateave',
+    limits: 'Mida OpenShield ei saa kontrollida',
+    embeddedLimits:
+      'Tekstis olevate linkide puhul jäävad veebilehe omanik, maine ja lõplik sihtkoht kontrollimata.',
+    ambiguousLimits:
+      'Olemasolev tekst ei võimalda tuvastada allikat ega eesmärki. Kontrolli neid kanali kaudu, mida juba usaldad.',
+    copy: 'Kopeeri kokkuvõte',
+    copied: 'Kokkuvõte kopeeritud.',
+    copyUnavailable: 'Lõikepuhvrile puudub juurdepääs. Kopeerimiseks vali allolev kokkuvõte.',
+  },
   errors: {
     empty: 'Sisesta kontrollitav tekst.',
     'too-long': 'Sisend ületab allpool toodud tähemärgipiirangut.',

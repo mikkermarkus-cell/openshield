@@ -74,6 +74,7 @@ export type Assessment =
       outcome: Outcome;
       score: number;
       findings: readonly AssessedFinding[];
+      observations?: readonly AssessedFinding[];
       actions: readonly ActionId[];
       urlsChecked: number;
       urlLimitReached: boolean;

@@ -11,6 +11,13 @@ import type {
 
 export type Evidence = Map<FindingId, Set<EvidenceSource>>;
 
+const contextualFeatures: ReadonlySet<FindingId> = new Set([
+  'idn',
+  'deep-subdomains',
+  'account-language',
+  'html-email',
+]);
+
 export function addEvidence(evidence: Evidence, id: FindingId, source: EvidenceSource): void {
   const sources = evidence.get(id);
   if (sources) sources.add(source);
@@ -26,12 +33,15 @@ interface Coverage {
 }
 
 export function assess(kind: ScanKind, evidence: Evidence, coverage: Coverage): Assessment {
-  const matches = [...evidence]
+  const detected = [...evidence]
     .map(([id, sources]) => {
       const { points, category, severity, actions } = findings[id];
       return { id, points, category, severity, actions: [...actions], evidence: [...sources] };
     })
     .sort((a, b) => b.points - a.points);
+  const contextualOnly =
+    detected.length > 0 && detected.every(({ id }) => contextualFeatures.has(id));
+  const matches = contextualOnly ? [] : detected;
   const score = matches.reduce((total, finding) => total + finding.points, 0);
   const actions = new Set<ActionId>(['verify-independently']);
   for (const match of matches) {
@@ -55,6 +65,7 @@ export function assess(kind: ScanKind, evidence: Evidence, coverage: Coverage): 
     outcome,
     score,
     findings: matches,
+    ...(contextualOnly ? { observations: detected } : {}),
     actions: [...actions],
     urlsChecked: coverage.urlsChecked,
     urlLimitReached: coverage.urlLimitReached,
