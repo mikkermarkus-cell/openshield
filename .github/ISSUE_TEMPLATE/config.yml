@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security policy
+    url: https://github.com/mikkermarkus-cell/openshield/security/policy
+    about: Follow the private reporting guidance for vulnerabilities.

@@ -1,0 +1,21 @@
+name: Rule feedback
+description: Report a false positive, missed indicator, or translation issue
+title: '[Rule] '
+body:
+  - type: dropdown
+    id: scanner
+    attributes:
+      label: Scanner
+      options:
+        - URL Scanner
+        - Message Scanner
+        - Email Analyzer
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example and expected behavior
+      description: Recreate the pattern with fictional names and reserved domains. Leave out real messages, credentials, and active URLs.
+    validations:
+      required: true

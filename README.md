@@ -1,2 +1,53 @@
-# openshield
-Open-source toolkit for detecting phishing, online scams, and suspicious links.
+# OpenShield
+
+OpenShield v0.1.0 is a free, open-source toolkit for spotting phishing and scam indicators in URLs, messages, and pasted email text. The React app runs its deterministic TypeScript rules in your browser. It requires no account, API key, or subscription.
+
+- **URL Scanner** shows the parsed hostname and flags signals such as user information before the hostname, unusual IP notation, internationalized domains, and possible redirects.
+- **Message Scanner** highlights common scam tactics and checks embedded links as text.
+- **Email Analyzer** checks the subject and body and can compare simple `From` and `Reply-To` addresses.
+- **Online Safety Guide** covers independent verification and what to do after clicking or sharing information.
+
+The app supports English and Estonian and has light and dark themes. It does not open submitted links or transmit or persist scan text. The scanners assess pasted text. They cannot verify a live site’s reputation or authenticate an email sender. Heuristic results can miss scams or flag legitimate content. Verify sensitive requests independently.
+
+## Install and develop
+
+Use Node.js 22.13+ on the Node 22 line or Node.js 24 LTS, and pnpm 11.25.0. With Corepack installed, run `corepack enable pnpm` to use the version pinned in `package.json`.
+
+```sh
+git clone https://github.com/mikkermarkus-cell/openshield.git
+cd openshield
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open the URL Vite prints. The development server updates the web app and workspace libraries as source files change.
+
+```sh
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm exec playwright install --with-deps chromium
+pnpm test:e2e
+```
+
+The browser suite serves the production build. Set `OPENSHIELD_CHROMIUM_PATH` to use an existing compatible Chromium binary. Run `pnpm preview` to inspect the production build in `apps/web/dist`.
+
+## Repository map
+
+| Path              | Purpose                                                                        |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `apps/web`        | Browser UI, localization, and static build                                     |
+| `packages/core`   | Public functions for URL, message, and email assessment                        |
+| `packages/rules`  | Signal weights and bilingual explanations and actions                          |
+| `packages/shared` | Result contracts and input limits                                              |
+| `tests`           | Unit, integration, and Chromium browser tests                                  |
+| `docs`            | Architecture, library API, privacy, threat model, deployment, and verification |
+
+- [Architecture](docs/architecture.md) and [library usage](docs/core-api.md)
+- [Privacy](docs/privacy.md), [threat model](docs/threat-model.md), and [limitations](docs/limitations.md)
+- [Static deployment](docs/deployment.md) and [implementation report](docs/verification.md)
+- [Contributing](CONTRIBUTING.md), [security reporting](SECURITY.md), and [roadmap](ROADMAP.md)
+
+Licensed under the [Apache License 2.0](LICENSE).

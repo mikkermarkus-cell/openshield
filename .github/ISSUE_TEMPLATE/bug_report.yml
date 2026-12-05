@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a scanner or website defect
+title: '[Bug] '
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened and how can we reproduce it?
+      description: Include an expected result and a synthetic example using reserved domains. Leave out personal data, credentials, and active suspicious links.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OpenShield version, browser, and operating system
+    validations:
+      required: true

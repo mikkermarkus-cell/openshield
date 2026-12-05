@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@openshield/core": ["packages/core/src/index.ts"],
+      "@openshield/rules": ["packages/rules/src/index.ts"],
+      "@openshield/shared": ["packages/shared/src/index.ts"]
+    }
+  },
+  "include": ["apps/web", "tests", "*.config.ts"]
+}
